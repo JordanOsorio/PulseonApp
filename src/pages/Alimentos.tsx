@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ConfirmacionModal from "../components/ConfirmacionModal";
 import DiagnosticoExcelModal, {
   type ResultadoExcel,
@@ -117,13 +117,21 @@ export default function Alimentos() {
   const fetchAlimentos = async (opciones?: { silencioso?: boolean }) => {
     if (!opciones?.silencioso) setLoading(true);
     try {
-      const params: any = { limit: 100 };
+      const params: any = { limit: 500 };
       if (searchTerm) {
         params.nombre = searchTerm;
       }
       const response = await api.get("/alimentos", { params });
-      setAlimentos(response.data.alimentos || []);
-      setTotal(response.data.total || 0);
+      let lista: Alimento[] = response.data.alimentos || [];
+      const totalResp: number = response.data.total || lista.length;
+      if (totalResp > lista.length) {
+        const fullResp = await api.get("/alimentos", {
+          params: { ...params, limit: totalResp },
+        });
+        lista = fullResp.data.alimentos || lista;
+      }
+      setAlimentos(lista);
+      setTotal(totalResp);
     } catch (error: any) {
       setMessage({
         type: "error",
