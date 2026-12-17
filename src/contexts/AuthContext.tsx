@@ -136,7 +136,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const deleteAccount = async (password: string): Promise<void> => {
-    await api.delete("/auth/cuenta", { data: { password } });
+    await api.delete("/auth/cuenta", {
+      data: { password, confirmacion: "ELIMINAR" },
+    });
     limpiarSesion();
     setToken(null);
     setUser(null);

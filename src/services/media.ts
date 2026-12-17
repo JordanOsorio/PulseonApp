@@ -1,5 +1,5 @@
 const API_ORIGIN = (
-  import.meta.env.VITE_API_URL || "https://pulseon-backend.fly.dev/api"
+  import.meta.env.VITE_API_URL || "https://api.pulseon.cl/api"
 ).replace(/\/api\/?$/, "");
 
 export function urlMedia(ruta?: string | null) {

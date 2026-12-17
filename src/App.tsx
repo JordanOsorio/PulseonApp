@@ -7,6 +7,7 @@ import Categorias from "./pages/Categorias";
 import Cuenta from "./pages/Cuenta";
 import Dashboard from "./pages/Dashboard";
 import Entrenamientos from "./pages/Entrenamientos";
+import EliminarCuenta from "./pages/EliminarCuenta";
 import Login from "./pages/Login";
 import MiCuenta from "./pages/MiCuenta";
 import Privacidad from "./pages/Privacidad";
@@ -34,6 +35,7 @@ function AppRoutes() {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/eliminar-cuenta" element={<EliminarCuenta />} />
       <Route path="/privacidad" element={<Privacidad />} />
       <Route path="/terminos" element={<Terminos />} />
       <Route
