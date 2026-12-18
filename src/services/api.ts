@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "https://pulseon-backend.fly.dev/api";
+  import.meta.env.VITE_API_URL || "https://api.pulseon.cl/api";
 
 const TOKEN_KEY = "pulseon_admin_token";
 const REFRESH_KEY = "pulseon_refresh_token";
