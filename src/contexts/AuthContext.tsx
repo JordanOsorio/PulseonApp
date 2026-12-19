@@ -21,7 +21,8 @@ interface AuthContextType {
   register: (
     email: string,
     password: string,
-    nombre?: string
+    nombre?: string,
+    aceptaciones?: Array<{ tipo: string; version: string; hash: string; idioma: string }>
   ) => Promise<void>;
   forgotPassword: (email: string) => Promise<string>;
   resetPassword: (token: string, nuevaPassword: string) => Promise<string>;
@@ -107,12 +108,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const register = async (
     email: string,
     password: string,
-    nombre?: string
+    nombre?: string,
+    aceptaciones?: Array<{ tipo: string; version: string; hash: string; idioma: string }>
   ): Promise<void> => {
     await api.post("/auth/register", {
       email,
       password,
       nombre: nombre?.trim() || undefined,
+      ...(aceptaciones && aceptaciones.length > 0 ? { aceptaciones } : {}),
     });
   };
 

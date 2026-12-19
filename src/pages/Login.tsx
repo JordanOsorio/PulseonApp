@@ -1,8 +1,11 @@
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useTheme } from "../contexts/ThemeContext";
+import api from "../services/api";
+
+type DocumentoAlta = { tipo: string; version: string; hash: string };
 
 type Modo = "login" | "register" | "forgot";
 
@@ -20,9 +23,39 @@ export default function Login() {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
+  const [aceptaTerminos, setAceptaTerminos] = useState(false);
+  const [aceptaPrivacidad, setAceptaPrivacidad] = useState(false);
+  const [aceptaCuenta, setAceptaCuenta] = useState(false);
+  const [aceptaEdad, setAceptaEdad] = useState(false);
+  const [documentos, setDocumentos] = useState<DocumentoAlta[]>([]);
+  const [activada, setActivada] = useState(false);
+  const [legalError, setLegalError] = useState("");
   const { login, register, forgotPassword } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (modo !== "register") return;
+    let vivo = true;
+    setLegalError("");
+    api
+      .get<{ activada?: boolean; documentos?: DocumentoAlta[] }>("/legal/documentos")
+      .then(({ data }) => {
+        if (!vivo) return;
+        const lista = Array.isArray(data.documentos) ? data.documentos : [];
+        setDocumentos(lista);
+        setActivada(data.activada === true || lista.length === 2);
+      })
+      .catch(() => {
+        if (!vivo) return;
+        setDocumentos([]);
+        setActivada(true);
+        setLegalError("No pudimos consultar los documentos legales.");
+      });
+    return () => {
+      vivo = false;
+    };
+  }, [modo]);
 
   const cambiarModo = (siguiente: Modo) => {
     setModo(siguiente);
@@ -44,6 +77,16 @@ export default function Login() {
         setError("Las contraseñas no coinciden");
         return;
       }
+      const publicados = documentos.some((item) => item.tipo === "TERMINOS") &&
+        documentos.some((item) => item.tipo === "PRIVACIDAD");
+      if (legalError || (activada && !publicados)) {
+        setError(legalError || "Los documentos legales no están disponibles.");
+        return;
+      }
+      if (publicados && !(aceptaTerminos && aceptaPrivacidad && aceptaCuenta && aceptaEdad)) {
+        setError("Debes aceptar los términos, la privacidad, el tratamiento de la cuenta y declarar que tienes 18 años o más.");
+        return;
+      }
     }
     setLoading(true);
     try {
@@ -53,7 +96,18 @@ export default function Login() {
         return;
       }
       if (modo === "register") {
-        await register(email.trim(), password, nombre);
+        const terminos = documentos.find((item) => item.tipo === "TERMINOS");
+        const privacidad = documentos.find((item) => item.tipo === "PRIVACIDAD");
+        const aceptaciones =
+          terminos && privacidad
+            ? [
+                { tipo: "TERMINOS", version: terminos.version, hash: terminos.hash, idioma: "es" },
+                { tipo: "PRIVACIDAD_LECTURA", version: privacidad.version, hash: privacidad.hash, idioma: "es" },
+                { tipo: "TRATAMIENTO_CUENTA", version: privacidad.version, hash: privacidad.hash, idioma: "es" },
+                { tipo: "MAYORIA_EDAD", version: privacidad.version, hash: privacidad.hash, idioma: "es" },
+              ]
+            : undefined;
+        await register(email.trim(), password, nombre, aceptaciones);
         setInfo(
           "Cuenta creada. Revisa tu correo (bienvenida) e inicia sesión."
         );
@@ -172,6 +226,31 @@ export default function Login() {
                   modo === "register" ? "new-password" : "current-password"
                 }
               />
+            </div>
+          )}
+
+          {modo === "register" && documentos.length === 2 && (
+            <div className="space-y-2 text-sm text-ink">
+              <label className="flex items-start gap-2">
+                <input type="checkbox" checked={aceptaTerminos} onChange={(e) => setAceptaTerminos(e.target.checked)} />
+                <span>
+                  Acepto los <Link to="/terminos" className="text-brand hover:underline">términos y condiciones</Link>
+                </span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" checked={aceptaPrivacidad} onChange={(e) => setAceptaPrivacidad(e.target.checked)} />
+                <span>
+                  He leído la <Link to="/privacidad" className="text-brand hover:underline">política de privacidad</Link>
+                </span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" checked={aceptaCuenta} onChange={(e) => setAceptaCuenta(e.target.checked)} />
+                <span>Autorizo el tratamiento de los datos esenciales de la cuenta</span>
+              </label>
+              <label className="flex items-start gap-2">
+                <input type="checkbox" checked={aceptaEdad} onChange={(e) => setAceptaEdad(e.target.checked)} />
+                <span>Declaro que tengo 18 años o más</span>
+              </label>
             </div>
           )}
 
