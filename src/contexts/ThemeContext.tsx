@@ -20,9 +20,7 @@ function leerTemaInicial(): Theme {
   if (typeof window === "undefined") return "light";
   const guardado = localStorage.getItem("pulseon-theme");
   if (guardado === "light" || guardado === "dark") return guardado;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import api from "../services/api";
 import LegalMarkdown from "../components/LegalMarkdown";
+import { fechaLegalLegible } from "../legal/fechaLegal";
 import LegalPage from "./LegalPage";
 
 type Documento = {
@@ -16,10 +17,16 @@ type Documento = {
 type Props = {
   tipo: "TERMINOS" | "PRIVACIDAD";
   titulo: string;
+  tituloPagina: string;
   respaldo: string;
 };
 
-export default function LegalDocumentView({ tipo, titulo, respaldo }: Props) {
+export default function LegalDocumentView({
+  tipo,
+  titulo,
+  tituloPagina,
+  respaldo,
+}: Props) {
   const [estado, setEstado] = useState<"carga" | "publicado" | "transicion" | "error" | "ausente">(
     "carga"
   );
@@ -63,7 +70,7 @@ export default function LegalDocumentView({ tipo, titulo, respaldo }: Props) {
 
   if (estado === "carga") {
     return (
-      <LegalPage titulo={titulo} borrador={false} actualizado="Consultando el servicio">
+      <LegalPage titulo={titulo} tituloPagina={tituloPagina}>
         <p>Cargando el documento vigente.</p>
       </LegalPage>
     );
@@ -71,9 +78,9 @@ export default function LegalDocumentView({ tipo, titulo, respaldo }: Props) {
 
   if (estado === "error") {
     return (
-      <LegalPage titulo={titulo} borrador={false} actualizado="No disponible">
+      <LegalPage titulo={titulo} tituloPagina={tituloPagina}>
         <p>No pudimos consultar el documento vigente. No se muestra un texto anterior como si fuera el actual.</p>
-        <button type="button" className="btn-secondary" onClick={() => void cargar()}>
+        <button type="button" className="legal-retry" onClick={() => void cargar()}>
           Reintentar
         </button>
       </LegalPage>
@@ -81,10 +88,14 @@ export default function LegalDocumentView({ tipo, titulo, respaldo }: Props) {
   }
 
   if (estado === "publicado" && documento) {
-    const fecha = documento.publicadoEn ?? documento.vigenteDesde ?? documento.version;
+    const publicadoEl = fechaLegalLegible(documento.publicadoEn ?? documento.vigenteDesde);
     return (
-      <LegalPage titulo={titulo} borrador={false} actualizado={`${documento.version} · ${fecha}`}>
-        <p className="text-sm">Huella SHA-256: {documento.hash}</p>
+      <LegalPage
+        titulo={titulo}
+        tituloPagina={tituloPagina}
+        version={documento.version}
+        publicadoEl={publicadoEl}
+      >
         <LegalMarkdown source={documento.contenido} />
       </LegalPage>
     );
@@ -92,20 +103,20 @@ export default function LegalDocumentView({ tipo, titulo, respaldo }: Props) {
 
   if (estado === "transicion") {
     return (
-      <LegalPage titulo={titulo} borrador actualizado="Texto de revisión del sitio">
-        <p>
-          El servicio todavía no tiene una versión publicada en la base. Este texto es la copia de
-          revisión del sitio y no se presenta como documento vigente de la base.
-        </p>
+      <LegalPage
+        titulo={titulo}
+        tituloPagina={tituloPagina}
+        aviso="El servicio todavía no tiene una versión publicada en la base. Este texto es la copia de revisión del sitio y no se presenta como documento vigente de la base."
+      >
         <LegalMarkdown source={respaldo} />
       </LegalPage>
     );
   }
 
   return (
-    <LegalPage titulo={titulo} borrador={false} actualizado="No disponible">
+    <LegalPage titulo={titulo} tituloPagina={tituloPagina}>
       <p>No hay un documento publicado de este tipo.</p>
-      <button type="button" className="btn-secondary" onClick={() => void cargar()}>
+      <button type="button" className="legal-retry" onClick={() => void cargar()}>
         Reintentar
       </button>
     </LegalPage>

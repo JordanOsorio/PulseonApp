@@ -2,9 +2,9 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" href="/pulseon/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pulseon Admin</title>
+    <title>Pulse-On</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,11 +15,7 @@
       (function () {
         try {
           var t = localStorage.getItem("pulseon-theme");
-          if (
-            t === "dark" ||
-            (t !== "light" &&
-              window.matchMedia("(prefers-color-scheme: dark)").matches)
-          ) {
+          if (t !== "light") {
             document.documentElement.classList.add("dark");
           }
         } catch (e) {}
