@@ -1,11 +1,6 @@
 import privacidad from "../legal/privacidad.md?raw";
-import LegalMarkdown from "../components/LegalMarkdown";
-import LegalPage from "./LegalPage";
+import LegalDocumentView from "./LegalDocumentView";
 
 export default function Privacidad() {
-  return (
-    <LegalPage titulo="Política de privacidad" borrador>
-      <LegalMarkdown source={privacidad} />
-    </LegalPage>
-  );
+  return <LegalDocumentView tipo="PRIVACIDAD" titulo="Política de privacidad" respaldo={privacidad} />;
 }

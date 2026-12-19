@@ -11,7 +11,7 @@ type Props = {
 
 export default function LegalPage({
   titulo,
-  actualizado = "17 de diciembre de 2026",
+  actualizado = "18 de diciembre de 2026",
   borrador = false,
   children,
 }: Props) {
@@ -41,7 +41,7 @@ export default function LegalPage({
             <h1 className="font-display text-3xl font-bold tracking-tight">
               {titulo}
             </h1>
-            <p className="mt-1 text-sm text-muted">Versión propuesta: {actualizado}</p>
+            <p className="mt-1 text-sm text-muted">{actualizado}</p>
           </div>
           {borrador ? (
             <p role="note" className="rounded-md border border-ink/15 bg-surface px-3 py-2 text-sm text-ink">
