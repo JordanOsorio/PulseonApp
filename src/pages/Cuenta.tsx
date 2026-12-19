@@ -40,19 +40,14 @@ export default function Cuenta() {
     <Layout>
       <div className="mx-auto max-w-xl space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Cuenta
-          </p>
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            Tu cuenta
-          </h1>
+          <h1 className="panel-header">Tu cuenta</h1>
           <p className="mt-2 text-muted">
             Administra tu sesión y la eliminación permanente de tu cuenta.
           </p>
         </div>
 
         <section className="panel-card space-y-3 p-6">
-          <h2 className="font-display text-lg font-semibold text-ink">
+          <h2 className="text-lg font-semibold text-ink">
             Sesión
           </h2>
           <button
@@ -68,7 +63,7 @@ export default function Cuenta() {
         </section>
 
         <section className="panel-card space-y-4 border border-red-300/40 p-6">
-          <h2 className="font-display text-lg font-semibold text-red-600 dark:text-red-300">
+          <h2 className="text-lg font-semibold text-red-600 dark:text-red-300">
             Eliminar cuenta
           </h2>
           <p className="text-sm text-muted">
@@ -110,16 +105,8 @@ export default function Cuenta() {
                 autoComplete="current-password"
               />
             </div>
-            {error && (
-              <div className="rounded-xl border border-red-300/60 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
-                {error}
-              </div>
-            )}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
-            >
+            {error && <div className="alert-error">{error}</div>}
+            <button type="submit" disabled={loading} className="btn-danger w-full">
               {loading ? "Eliminando…" : "Eliminar mi cuenta"}
             </button>
           </form>

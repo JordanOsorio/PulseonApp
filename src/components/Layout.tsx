@@ -3,20 +3,38 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 
 interface LayoutProps {
   children: ReactNode;
 }
 
 const navItems = [
-  { path: "/", label: "Dashboard", hint: "Resumen" },
-  { path: "/alimentos", label: "Alimentos", hint: "Nutrición" },
-  { path: "/recetas", label: "Recetas", hint: "Comidas" },
-  { path: "/entrenamientos", label: "Entrenamientos", hint: "Ejercicios" },
-  { path: "/categorias", label: "Categorías", hint: "Clasificación" },
-  { path: "/programas", label: "Programas", hint: "Planes" },
-  { path: "/cuenta", label: "Cuenta", hint: "Perfil y baja" },
+  { path: "/", label: "Dashboard", hint: "Resumen", titulo: "Dashboard" },
+  { path: "/alimentos", label: "Alimentos", hint: "Nutrición", titulo: "Alimentos" },
+  { path: "/recetas", label: "Recetas", hint: "Comidas", titulo: "Recetas" },
+  {
+    path: "/entrenamientos",
+    label: "Entrenamientos",
+    hint: "Ejercicios",
+    titulo: "Entrenamientos",
+  },
+  {
+    path: "/categorias",
+    label: "Categorías",
+    hint: "Clasificación",
+    titulo: "Categorías",
+  },
+  { path: "/programas", label: "Programas", hint: "Planes", titulo: "Programas" },
+  { path: "/cuenta", label: "Cuenta", hint: "Perfil y baja", titulo: "Cuenta" },
 ];
+
+function tituloDeRuta(pathname: string) {
+  const item = navItems.find((nav) =>
+    nav.path === "/" ? pathname === "/" : pathname.startsWith(nav.path)
+  );
+  return item?.titulo ?? "Panel";
+}
 
 export default function Layout({ children }: LayoutProps) {
   const { logout } = useAuth();
@@ -24,6 +42,7 @@ export default function Layout({ children }: LayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
+  usePageTitle(tituloDeRuta(location.pathname));
 
   const handleLogout = async () => {
     await logout();
@@ -42,20 +61,14 @@ export default function Layout({ children }: LayoutProps) {
             key={item.path}
             to={item.path}
             onClick={onNavigate}
-            className={`group rounded-xl px-3 py-2.5 transition ${
+            className={`rounded-xl px-3 py-2.5 transition ${
               activo
-                ? "bg-brand text-brand-fg shadow-sm"
+                ? "bg-brand text-brand-fg"
                 : "text-muted hover:bg-surface-2 hover:text-ink"
             }`}
           >
-            <div className="font-display text-sm font-semibold tracking-tight">
-              {item.label}
-            </div>
-            <div
-              className={`text-[11px] ${
-                activo ? "text-brand-fg/80" : "text-muted/80"
-              }`}
-            >
+            <div className="text-sm font-semibold tracking-tight">{item.label}</div>
+            <div className={`text-sm ${activo ? "text-brand-fg/80" : "text-muted"}`}>
               {item.hint}
             </div>
           </Link>
@@ -66,65 +79,46 @@ export default function Layout({ children }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      {/* Fondo atmosférico suave */}
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute -left-24 top-0 h-72 w-72 rounded-full bg-brand/15 blur-3xl dark:bg-brand/10" />
-        <div className="absolute -right-16 top-40 h-80 w-80 rounded-full bg-accent/15 blur-3xl dark:bg-accent/10" />
-      </div>
-
       <div className="mx-auto flex min-h-screen max-w-[1400px]">
-        {/* Sidebar desktop */}
-        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface/90 backdrop-blur-md lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface lg:flex">
           <div className="border-b border-line px-5 py-5">
-            <div className="font-display text-xl font-bold tracking-tight text-ink">
-              Pulseon
-            </div>
-            <p className="text-xs text-muted">Admin · deporte & nutrición</p>
+            <Link to="/" className="brand-lockup">
+              <img src="/pulseon/logo.png" alt="" width={36} height={36} />
+              <span>Pulse-On</span>
+            </Link>
+            <p className="mt-2 text-sm text-muted">Panel administrativo</p>
           </div>
           <div className="flex-1 overflow-y-auto">
             <NavLinks />
           </div>
           <div className="space-y-2 border-t border-line p-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              className="btn-secondary w-full"
-            >
+            <button type="button" onClick={toggleTheme} className="btn-secondary w-full">
               {theme === "dark" ? "Modo claro" : "Modo oscuro"}
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full rounded-xl px-4 py-2 text-sm font-medium text-muted transition hover:bg-red-500/10 hover:text-red-600"
+              className="min-h-12 w-full rounded-full px-4 py-2 text-sm font-medium text-muted transition hover:bg-red-500/10 hover:text-red-600"
             >
               Cerrar sesión
             </button>
           </div>
         </aside>
 
-        {/* Columna principal */}
         <div className="flex min-w-0 flex-1 flex-col">
-          {/* Top bar mobile */}
-          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface/90 px-4 py-3 backdrop-blur-md lg:hidden">
-            <div>
-              <div className="font-display text-lg font-bold">Pulseon</div>
-              <div className="text-[11px] text-muted">Panel admin</div>
-            </div>
+          <header className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-surface px-4 py-3 lg:hidden">
+            <Link to="/" className="brand-lockup">
+              <img src="/pulseon/logo.png" alt="" width={36} height={36} />
+              <span>Pulse-On</span>
+            </Link>
             <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="btn-secondary px-3 py-1.5 text-xs"
-              >
+              <button type="button" onClick={toggleTheme} className="btn-secondary px-3">
                 {theme === "dark" ? "Claro" : "Oscuro"}
               </button>
               <button
                 type="button"
                 onClick={() => setMenuAbierto((v) => !v)}
-                className="btn-primary px-3 py-1.5 text-xs"
+                className="btn-primary px-4"
               >
                 Menú
               </button>
@@ -138,7 +132,7 @@ export default function Layout({ children }: LayoutProps) {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="w-full rounded-xl px-4 py-2 text-sm text-red-600 hover:bg-red-500/10"
+                  className="min-h-12 w-full rounded-full px-4 py-2 text-sm text-red-600 hover:bg-red-500/10"
                 >
                   Cerrar sesión
                 </button>

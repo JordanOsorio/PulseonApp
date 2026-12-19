@@ -4,12 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/pulseon/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0B0B" />
     <title>Pulse-On</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/pulseon/fonts/Manrope-Regular.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/pulseon/fonts/Manrope-Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
     />
     <script>
       (function () {
@@ -17,10 +26,27 @@
           var t = localStorage.getItem("pulseon-theme");
           if (t !== "light") {
             document.documentElement.classList.add("dark");
+          } else {
+            document.documentElement.classList.remove("dark");
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
       })();
     </script>
+    <style>
+      html,
+      body,
+      #root {
+        min-height: 100%;
+        background: #0b0b0b;
+      }
+      html:not(.dark),
+      html:not(.dark) body,
+      html:not(.dark) #root {
+        background: #f6f6ee;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>

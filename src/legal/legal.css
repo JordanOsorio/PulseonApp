@@ -1,73 +1,17 @@
-@font-face {
-  font-family: Manrope;
-  src: url("/pulseon/fonts/Manrope-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Manrope;
-  src: url("/pulseon/fonts/Manrope-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Manrope;
-  src: url("/pulseon/fonts/Manrope-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: Manrope;
-  src: url("/pulseon/fonts/Manrope-Bold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-html.legal-public,
-html.legal-public body,
-html.legal-public #root {
-  min-height: 100%;
-  background: #f6f6ee;
-}
-
-html.legal-public.dark,
-html.legal-public.dark body,
-html.legal-public.dark #root {
-  background: #0b0b0b;
-}
-
 .legal-shell {
-  --legal-bg: #f6f6ee;
-  --legal-surface: #ffffff;
-  --legal-text: #0b0b0b;
-  --legal-muted: #6b6b63;
-  --legal-line: #e2e2d8;
-  --legal-accent: #d4ff2a;
-  --legal-on-accent: #0b0b0b;
-  --legal-link: #0b0b0b;
+  --legal-bg: rgb(var(--canvas));
+  --legal-surface: rgb(var(--surface));
+  --legal-text: rgb(var(--ink));
+  --legal-muted: rgb(var(--muted));
+  --legal-line: rgb(var(--line));
+  --legal-accent: rgb(var(--brand));
+  --legal-on-accent: rgb(var(--brand-fg));
+  --legal-link: rgb(var(--link));
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--legal-bg);
   color: var(--legal-text);
   font-family: Manrope, sans-serif;
-}
-
-.dark .legal-shell {
-  --legal-bg: #0b0b0b;
-  --legal-surface: #161616;
-  --legal-text: #ffffff;
-  --legal-muted: #e8e8e8;
-  --legal-line: #2a2a2a;
-  --legal-accent: #d4ff2a;
-  --legal-on-accent: #0b0b0b;
-  --legal-link: #d4ff2a;
 }
 
 .legal-header,
@@ -102,6 +46,7 @@ html.legal-public.dark #root {
   height: 36px;
   object-fit: contain;
   flex: none;
+  border-radius: 12px;
 }
 
 .legal-brand span {

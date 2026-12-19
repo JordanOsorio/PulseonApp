@@ -212,7 +212,7 @@ export default function Programas() {
   return (
     <Layout>
       <div className="space-y-6">
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="panel-header">Programas</h1>
             <p className="mt-2 text-muted">
@@ -221,14 +221,14 @@ export default function Programas() {
           </div>
           <button
             onClick={abrirNuevo}
-            className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+            className="btn-primary"
           >
             + Nuevo programa
           </button>
         </div>
 
         {loading ? (
-          <div className="text-center py-8">Cargando...</div>
+          <div className="space-y-3 py-4" aria-busy="true" aria-label="Cargando"><div className="skeleton h-16" /><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
         ) : programas.length === 0 ? (
           <div className="text-center py-8 text-muted">
             No hay programas. Crea el primero con &quot;+ Nuevo programa&quot;.
@@ -238,7 +238,7 @@ export default function Programas() {
             {programas.map((programa) => (
               <div
                 key={programa.idPrograma}
-                className="bg-surface rounded-xl shadow-panel dark:shadow-panel-dark p-6"
+                className="panel-card p-6"
               >
                 {programa.imagenUrl && (
                   <img
@@ -249,7 +249,7 @@ export default function Programas() {
                   />
                 )}
                 <h3
-                  className="text-xl font-semibold mb-2 cursor-pointer hover:text-brand"
+                  className="mb-2 cursor-pointer text-xl font-semibold hover:underline"
                   onClick={() => fetchProgramaDetails(programa.idPrograma)}
                 >
                   {programa.titulo}
@@ -261,7 +261,7 @@ export default function Programas() {
                 )}
                 <div className="flex justify-between items-center text-sm text-muted mb-4">
                   {programa.nivelDificultad && (
-                    <span className="px-2 py-1 bg-blue-100 text-brand rounded">
+                    <span className="badge-moment">
                       {programa.nivelDificultad}
                     </span>
                   )}
@@ -277,13 +277,13 @@ export default function Programas() {
                 <div className="flex space-x-2">
                   <button
                     onClick={() => handleEdit(programa)}
-                    className="flex-1 px-3 py-2 bg-brand text-brand-fg rounded hover:opacity-90"
+                    className="btn-primary flex-1"
                   >
                     Editar
                   </button>
                   <button
                     onClick={() => setIdAEliminar(programa.idPrograma)}
-                    className="flex-1 px-3 py-2 bg-red-600 text-white rounded hover:opacity-90"
+                    className="btn-danger flex-1"
                   >
                     Eliminar
                   </button>
@@ -294,8 +294,8 @@ export default function Programas() {
         )}
 
         {showModal && (
-          <div className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-surface rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 bg-black/55 flex items-center justify-center z-50 p-4">
+            <div className="panel-card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6">
               <h2 className="text-2xl font-bold mb-4">
                 {editing ? "Editar programa" : "Nuevo programa"}
               </h2>
@@ -310,7 +310,7 @@ export default function Programas() {
                     onChange={(e) =>
                       setFormData({ ...formData, titulo: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     required
                   />
                 </div>
@@ -324,7 +324,7 @@ export default function Programas() {
                     onChange={(e) =>
                       setFormData({ ...formData, descripcion: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     rows={2}
                   />
                 </div>
@@ -341,7 +341,7 @@ export default function Programas() {
                         descripcionCompleta: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     rows={4}
                   />
                 </div>
@@ -362,7 +362,7 @@ export default function Programas() {
                           duracionSemanas: Number(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       required
                     />
                   </div>
@@ -381,7 +381,7 @@ export default function Programas() {
                           frecuenciaSemanal: Number(e.target.value),
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       required
                     />
                   </div>
@@ -400,7 +400,7 @@ export default function Programas() {
                           nivelDificultad: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       required
                     >
                       {NIVELES.map((nivel) => (
@@ -422,7 +422,7 @@ export default function Programas() {
                           idCategoria: e.target.value,
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       required
                     >
                       <option value="">Seleccionar categoría</option>
@@ -467,7 +467,7 @@ export default function Programas() {
                     onChange={(e) =>
                       setFormData({ ...formData, imagenUrl: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                   />
                 </div>
 
@@ -483,7 +483,7 @@ export default function Programas() {
                         beneficiosTexto: e.target.value,
                       })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     rows={3}
                     placeholder="Uno por línea o separados por comas"
                   />
@@ -497,13 +497,13 @@ export default function Programas() {
                       setEditing(null);
                       setFormData(formularioVacio());
                     }}
-                    className="flex-1 px-4 py-2 border border-line rounded-xl hover:bg-canvas"
+                    className="btn-secondary flex-1"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+                    className="btn-primary flex-1"
                   >
                     Guardar
                   </button>
@@ -514,8 +514,8 @@ export default function Programas() {
         )}
 
         {selectedPrograma && (
-          <div className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-surface rounded-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 bg-black/55 flex items-center justify-center z-50 p-4">
+            <div className="panel-card max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6">
               <div className="flex justify-between items-start mb-4">
                 <h2 className="text-2xl font-bold">{selectedPrograma.titulo}</h2>
                 <button
@@ -550,7 +550,7 @@ export default function Programas() {
                 {selectedPrograma.nivelDificultad && (
                   <div>
                     <span className="font-semibold">Nivel:</span>{" "}
-                    <span className="px-2 py-1 bg-blue-100 text-brand rounded">
+                    <span className="badge-moment">
                       {selectedPrograma.nivelDificultad}
                     </span>
                   </div>
@@ -620,13 +620,13 @@ export default function Programas() {
                     setSelectedPrograma(null);
                     handleEdit(selectedPrograma);
                   }}
-                  className="flex-1 px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+                  className="btn-primary flex-1"
                 >
                   Editar
                 </button>
                 <button
                   onClick={() => setSelectedPrograma(null)}
-                  className="flex-1 px-4 py-2 border border-line rounded-xl hover:bg-canvas"
+                  className="btn-secondary flex-1"
                 >
                   Cerrar
                 </button>

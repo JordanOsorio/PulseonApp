@@ -452,7 +452,7 @@ export default function Alimentos() {
         step={step}
         value={formData[key] as NumField}
         onChange={(e) => setField(key, parseNumInput(e.target.value) as any)}
-        className="w-full px-3 py-2 border border-line rounded-xl"
+        className="input-field"
       />
     </div>
   );
@@ -460,7 +460,7 @@ export default function Alimentos() {
   return (
     <Layout>
       <div className="space-y-6">
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="panel-header">Alimentos</h1>
             <p className="mt-2 text-muted">
@@ -469,7 +469,7 @@ export default function Alimentos() {
           </div>
           <button
             onClick={abrirNuevo}
-            className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+            className="btn-primary"
           >
             + Nuevo alimento
           </button>
@@ -499,7 +499,7 @@ export default function Alimentos() {
                   });
                 }
               }}
-              className="px-4 py-2 bg-green-600 text-white rounded-xl hover:opacity-90"
+              className="btn-secondary"
             >
               Descargar plantilla Excel
             </button>
@@ -509,13 +509,13 @@ export default function Alimentos() {
                 setResultadoExcel(null);
                 setShowExcelModal(true);
               }}
-              className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+              className="btn-primary"
             >
               Seleccionar Archivo Excel
             </button>
             <button
               onClick={() => setShowDeleteAllModal(true)}
-              className="px-4 py-2 bg-red-600 text-white rounded-xl hover:opacity-90"
+              className="btn-danger"
             >
               Eliminar Todos
             </button>
@@ -523,7 +523,7 @@ export default function Alimentos() {
         </div>
 
         <div className="panel-card p-6 mb-6">
-          <div className="flex justify-between items-center mb-4">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-xl font-semibold">
               Lista de Alimentos ({total})
             </h2>
@@ -537,7 +537,7 @@ export default function Alimentos() {
           </div>
 
           {loading ? (
-            <div className="text-center py-8">Cargando...</div>
+            <div className="space-y-3 py-4" aria-busy="true" aria-label="Cargando"><div className="skeleton h-16" /><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
           ) : alimentos.length === 0 ? (
             <div className="text-center py-8 text-muted">
               No hay alimentos cargados
@@ -547,7 +547,7 @@ export default function Alimentos() {
               {alimentos.map((alimento) => (
                 <div
                   key={alimento.idAlimento}
-                  className="bg-surface border rounded-xl overflow-hidden shadow-panel dark:shadow-panel-dark flex flex-col"
+                  className="panel-card overflow-hidden flex flex-col"
                 >
                   {alimento.imagenStorageUrl ? (
                     <img
@@ -593,7 +593,7 @@ export default function Alimentos() {
                           setSelectedAlimento(alimento);
                           setShowDetailsModal(true);
                         }}
-                        className="text-brand hover:opacity-80 focus:outline-none"
+                        className="text-ink hover:opacity-80 focus:outline-none"
                         title="Ver detalles"
                       >
                         <svg
@@ -670,7 +670,7 @@ export default function Alimentos() {
         {/* Modal de Detalles */}
         {showDetailsModal && selectedAlimento && (
           <div
-            className="fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 setShowDetailsModal(false);
@@ -678,7 +678,7 @@ export default function Alimentos() {
               }
             }}
           >
-            <div className="bg-surface rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div className="panel-card flex max-h-[90vh] w-full max-w-4xl flex-col">
               <div className="flex justify-between items-center p-4 sm:p-6 border-b border-line flex-shrink-0">
                 <h3 className="text-xl sm:text-2xl font-bold text-ink pr-4">
                   Detalles del Alimento
@@ -688,7 +688,7 @@ export default function Alimentos() {
                     setShowDetailsModal(false);
                     setSelectedAlimento(null);
                   }}
-                  className="text-gray-400 hover:text-muted flex-shrink-0"
+                  className="text-muted hover:text-ink flex-shrink-0"
                 >
                   <svg
                     className="h-6 w-6"
@@ -993,7 +993,7 @@ export default function Alimentos() {
                     setShowDetailsModal(false);
                     setSelectedAlimento(null);
                   }}
-                  className="px-4 py-2 bg-surface-2 text-ink rounded-xl hover:bg-gray-700"
+                  className="btn-secondary"
                 >
                   Cerrar
                 </button>
@@ -1042,14 +1042,14 @@ export default function Alimentos() {
         {/* Modal Crear / Editar */}
         {showEditModal && (
           <div
-            className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/55 flex items-center justify-center z-50 p-4"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 cerrarEdicion();
               }
             }}
           >
-            <div className="bg-surface rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div className="panel-card flex max-h-[90vh] w-full max-w-2xl flex-col">
               <form
                 onSubmit={handleSubmit}
                 className="flex flex-col flex-1 min-h-0"
@@ -1067,7 +1067,7 @@ export default function Alimentos() {
                         type="text"
                         value={formData.nombre}
                         onChange={(e) => setField("nombre", e.target.value)}
-                        className="w-full px-3 py-2 border border-line rounded-xl"
+                        className="input-field"
                         required
                       />
                     </div>
@@ -1080,7 +1080,7 @@ export default function Alimentos() {
                         value={formData.categoria}
                         onChange={(e) => setField("categoria", e.target.value)}
                         placeholder="Ej: Frutas, Lácteos..."
-                        className="w-full px-3 py-2 border border-line rounded-xl"
+                        className="input-field"
                         required
                       />
                       <p className="mt-1 text-xs text-muted">
@@ -1102,7 +1102,7 @@ export default function Alimentos() {
                               parseNumInput(e.target.value)
                             )
                           }
-                          className="w-full px-3 py-2 border border-line rounded-xl"
+                          className="input-field"
                         />
                       </div>
                       <div>
@@ -1115,7 +1115,7 @@ export default function Alimentos() {
                           onChange={(e) =>
                             setField("baseUnidad", e.target.value)
                           }
-                          className="w-full px-3 py-2 border border-line rounded-xl"
+                          className="input-field"
                         />
                       </div>
                     </div>
@@ -1130,7 +1130,7 @@ export default function Alimentos() {
                           onChange={(e) =>
                             setField("porcionDescripcion", e.target.value)
                           }
-                          className="w-full px-3 py-2 border border-line rounded-xl"
+                          className="input-field"
                         />
                       </div>
                       {inputNumber("Porción (gramos)", "porcionGramos")}
@@ -1158,7 +1158,7 @@ export default function Alimentos() {
                         onClick={() =>
                           setMostrarPorcionExtras((v) => !v)
                         }
-                        className="text-sm font-medium text-brand hover:opacity-80"
+                        className="link-accent text-sm"
                       >
                         {mostrarPorcionExtras
                           ? "▾ Ocultar valores por porción"
@@ -1201,7 +1201,7 @@ export default function Alimentos() {
                         type="text"
                         value={formData.dataSource}
                         onChange={(e) => setField("dataSource", e.target.value)}
-                        className="w-full px-3 py-2 border border-line rounded-xl"
+                        className="input-field"
                       />
                     </div>
 
@@ -1247,7 +1247,7 @@ export default function Alimentos() {
                             setQuitarImagen(true);
                             setImagenArchivo(null);
                           }}
-                          className="mt-3 inline-flex items-center rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100"
+                          className="btn-danger mt-3"
                         >
                           Quitar imagen
                         </button>
@@ -1260,14 +1260,14 @@ export default function Alimentos() {
                   <button
                     type="button"
                     onClick={cerrarEdicion}
-                    className="flex-1 rounded-xl border border-line px-4 py-2 hover:bg-canvas"
+                    className="btn-secondary flex-1"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={guardando}
-                    className="flex-1 rounded-xl bg-brand px-4 py-2 font-medium text-brand-fg hover:opacity-90 disabled:opacity-60"
+                    className="btn-primary flex-1"
                   >
                     {guardando
                       ? "Guardando..."

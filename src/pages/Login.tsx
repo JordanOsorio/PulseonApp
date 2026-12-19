@@ -1,8 +1,8 @@
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import AuthShell from "../components/AuthShell";
 import { useAuth } from "../contexts/AuthContext";
-import { useTheme } from "../contexts/ThemeContext";
 import api from "../services/api";
 
 type DocumentoAlta = { tipo: string; version: string; hash: string };
@@ -31,8 +31,25 @@ export default function Login() {
   const [activada, setActivada] = useState(false);
   const [legalError, setLegalError] = useState("");
   const { login, register, forgotPassword } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const titulo =
+    modo === "register"
+      ? "Crea tu cuenta"
+      : modo === "forgot"
+        ? "Recupera tu contraseña"
+        : "Inicia sesión";
+  const subtitulo =
+    modo === "register"
+      ? "Completa tus datos para usar Pulse-On"
+      : modo === "forgot"
+        ? "Te enviaremos un enlace a tu correo"
+        : "Entra con el correo de tu cuenta";
+  const tituloPagina =
+    modo === "register"
+      ? "Crear cuenta"
+      : modo === "forgot"
+        ? "Recuperar contraseña"
+        : "Iniciar sesión";
 
   useEffect(() => {
     if (modo !== "register") return;
@@ -135,33 +152,7 @@ export default function Login() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4">
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand/25 via-canvas to-canvas" />
-        <div className="absolute -left-20 bottom-0 h-96 w-96 rounded-full bg-accent/20 blur-3xl" />
-        <div className="absolute -right-10 top-10 h-80 w-80 rounded-full bg-brand/20 blur-3xl" />
-      </div>
-
-      <button
-        type="button"
-        onClick={toggleTheme}
-        className="btn-secondary absolute right-4 top-4 text-xs"
-      >
-        {theme === "dark" ? "Modo claro" : "Modo oscuro"}
-      </button>
-
-      <div className="panel-card w-full max-w-md p-8">
-        <div className="mb-8 text-center">
-          <h1 className="font-display text-3xl font-bold tracking-tight text-ink">
-            Pulseon
-          </h1>
-          <p className="panel-sub">
-            {modo === "login" && "Inicia sesión con tu cuenta"}
-            {modo === "register" && "Crea tu cuenta"}
-            {modo === "forgot" && "Recupera tu contraseña"}
-          </p>
-        </div>
-
+    <AuthShell tituloPagina={tituloPagina} titulo={titulo} subtitulo={subtitulo}>
         <form onSubmit={handleSubmit} className="space-y-5">
           {modo === "register" && (
             <div>
@@ -230,25 +221,25 @@ export default function Login() {
           )}
 
           {modo === "register" && documentos.length === 2 && (
-            <div className="space-y-2 text-sm text-ink">
-              <label className="flex items-start gap-2">
-                <input type="checkbox" checked={aceptaTerminos} onChange={(e) => setAceptaTerminos(e.target.checked)} />
+            <div className="space-y-3 text-sm text-ink">
+              <label className="flex min-h-12 items-start gap-3">
+                <input className="mt-1" type="checkbox" checked={aceptaTerminos} onChange={(e) => setAceptaTerminos(e.target.checked)} />
                 <span>
-                  Acepto los <Link to="/terminos" className="text-brand hover:underline">términos y condiciones</Link>
+                  Acepto los <Link to="/terminos" className="link-accent">términos y condiciones</Link>
                 </span>
               </label>
-              <label className="flex items-start gap-2">
-                <input type="checkbox" checked={aceptaPrivacidad} onChange={(e) => setAceptaPrivacidad(e.target.checked)} />
+              <label className="flex min-h-12 items-start gap-3">
+                <input className="mt-1" type="checkbox" checked={aceptaPrivacidad} onChange={(e) => setAceptaPrivacidad(e.target.checked)} />
                 <span>
-                  He leído la <Link to="/privacidad" className="text-brand hover:underline">política de privacidad</Link>
+                  He leído la <Link to="/privacidad" className="link-accent">política de privacidad</Link>
                 </span>
               </label>
-              <label className="flex items-start gap-2">
-                <input type="checkbox" checked={aceptaCuenta} onChange={(e) => setAceptaCuenta(e.target.checked)} />
+              <label className="flex min-h-12 items-start gap-3">
+                <input className="mt-1" type="checkbox" checked={aceptaCuenta} onChange={(e) => setAceptaCuenta(e.target.checked)} />
                 <span>Autorizo el tratamiento de los datos esenciales de la cuenta</span>
               </label>
-              <label className="flex items-start gap-2">
-                <input type="checkbox" checked={aceptaEdad} onChange={(e) => setAceptaEdad(e.target.checked)} />
+              <label className="flex min-h-12 items-start gap-3">
+                <input className="mt-1" type="checkbox" checked={aceptaEdad} onChange={(e) => setAceptaEdad(e.target.checked)} />
                 <span>Declaro que tengo 18 años o más</span>
               </label>
             </div>
@@ -277,20 +268,14 @@ export default function Login() {
           )}
 
           {error && (
-            <div className="rounded-xl border border-red-300/60 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
-              {error}
-            </div>
+            <div className="alert-error">{error}</div>
           )}
 
-          {info && (
-            <div className="rounded-xl border border-brand/30 bg-brand/10 px-4 py-3 text-sm text-ink">
-              {info}
-            </div>
-          )}
+          {info && <div className="alert-success">{info}</div>}
 
           <button
             type="submit"
-            className="btn-primary w-full py-2.5"
+            className="btn-primary w-full"
             disabled={loading}
           >
             {loading
@@ -303,12 +288,12 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="mt-6 space-y-2 text-center text-sm text-muted">
+        <div className="mt-6 space-y-3 text-sm text-muted">
           {modo === "login" && (
             <>
               <button
                 type="button"
-                className="text-brand hover:underline"
+                className="link-accent"
                 onClick={() => cambiarModo("forgot")}
               >
                 ¿Olvidaste tu contraseña?
@@ -317,7 +302,7 @@ export default function Login() {
                 ¿No tienes cuenta?{" "}
                 <button
                   type="button"
-                  className="font-medium text-brand hover:underline"
+                  className="link-accent"
                   onClick={() => cambiarModo("register")}
                 >
                   Crear cuenta
@@ -330,7 +315,7 @@ export default function Login() {
               ¿Ya tienes cuenta?{" "}
               <button
                 type="button"
-                className="font-medium text-brand hover:underline"
+                className="link-accent"
                 onClick={() => cambiarModo("login")}
               >
                 Iniciar sesión
@@ -341,28 +326,27 @@ export default function Login() {
             <p>
               <button
                 type="button"
-                className="font-medium text-brand hover:underline"
+                className="link-accent"
                 onClick={() => cambiarModo("login")}
               >
-                Volver al login
+                Volver al inicio de sesión
               </button>
               {" · "}
-              <Link to="/reset-password" className="text-brand hover:underline">
+              <Link to="/reset-password" className="link-accent">
                 Ya tengo el enlace
               </Link>
             </p>
           )}
-          <p className="pt-2 text-xs">
-            <Link to="/privacidad" className="text-brand hover:underline">
+          <p className="pt-2">
+            <Link to="/privacidad" className="link-accent">
               Privacidad
             </Link>
             {" · "}
-            <Link to="/terminos" className="text-brand hover:underline">
+            <Link to="/terminos" className="link-accent">
               Términos
             </Link>
           </p>
         </div>
-      </div>
-    </div>
+    </AuthShell>
   );
 }

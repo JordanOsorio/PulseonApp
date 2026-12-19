@@ -108,21 +108,21 @@ export default function DiagnosticoExcelModal({
 
   const colorPre =
     preDiagnostico?.estado === "ok"
-      ? "border-green-200 bg-green-50 text-green-800"
+      ? "alert-success"
       : preDiagnostico?.estado === "advertencia"
-      ? "border-amber-200 bg-accent-soft text-amber-900"
-      : "border-red-200 bg-red-50 text-red-800";
+      ? "alert-warning"
+      : "alert-error";
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/55 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget && !cargando && !analizando) {
           resetYCerrar();
         }
       }}
     >
-      <div className="flex max-h-[90vh] w-full max-w-2xl flex-col rounded-xl bg-surface shadow-xl">
+      <div className="panel-card flex max-h-[90vh] w-full max-w-2xl flex-col">
         <div className="border-b border-line px-5 py-4">
           <h2 className="text-xl font-bold text-ink">{titulo}</h2>
           <p className="mt-1 text-sm text-muted">
@@ -141,7 +141,7 @@ export default function DiagnosticoExcelModal({
                 type="button"
                 disabled={cargando || analizando}
                 onClick={() => inputRef.current?.click()}
-                className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-fg hover:opacity-90 disabled:opacity-60"
+                className="btn-primary"
               >
                 Elegir archivo
               </button>
@@ -163,15 +163,11 @@ export default function DiagnosticoExcelModal({
           </div>
 
           {analizando && (
-            <div className="rounded-xl border border-b border-brand/30 bg-brand-soft px-4 py-3 text-sm text-brand">
-              Analizando archivo…
-            </div>
+            <div className="alert-info">Analizando archivo…</div>
           )}
 
           {errorLocal && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
-              {errorLocal}
-            </div>
+            <div className="alert-error">{errorLocal}</div>
           )}
 
           {preDiagnostico && !resultado && (
@@ -188,27 +184,27 @@ export default function DiagnosticoExcelModal({
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border bg-surface p-3 text-center">
+                <div className="rounded-xl border border-line bg-surface p-3 text-center">
                   <p className="text-2xl font-bold text-ink">
                     {preDiagnostico.filasTotales}
                   </p>
-                  <p className="text-xs text-muted">Filas detectadas</p>
+                  <p className="text-sm text-muted">Filas detectadas</p>
                 </div>
-                <div className="rounded-xl border border-green-100 bg-green-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-green-700">
+                <div className="alert-success p-3 text-center">
+                  <p className="text-2xl font-bold">
                     {preDiagnostico.filasParecenValidas}
                   </p>
-                  <p className="text-xs text-green-700">Parecen OK</p>
+                  <p className="text-sm">Parecen OK</p>
                 </div>
-                <div className="rounded-xl border border-red-100 bg-red-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-red-700">
+                <div className="alert-error p-3 text-center">
+                  <p className="text-2xl font-bold">
                     {preDiagnostico.filasConProblema}
                   </p>
-                  <p className="text-xs text-red-700">Con problemas</p>
+                  <p className="text-sm">Con problemas</p>
                 </div>
               </div>
 
-              <div className="rounded-xl border bg-surface p-3 text-sm text-ink">
+              <div className="rounded-xl border border-line bg-surface p-3 text-sm text-ink">
                 <p>
                   <span className="font-medium">Hoja usada:</span>{" "}
                   {preDiagnostico.hojaUsada}
@@ -224,19 +220,19 @@ export default function DiagnosticoExcelModal({
                     : "ninguna"}
                 </p>
                 {preDiagnostico.columnasObligatoriasOk.length > 0 && (
-                  <p className="mt-1 text-green-700">
+                  <p className="mt-1 text-emerald-700 dark:text-emerald-300">
                     Obligatorias OK:{" "}
                     {preDiagnostico.columnasObligatoriasOk.join(", ")}
                   </p>
                 )}
                 {preDiagnostico.columnasObligatoriasFaltantes.length > 0 && (
-                  <p className="mt-1 text-red-700">
+                  <p className="mt-1 text-red-700 dark:text-red-300">
                     Obligatorias faltantes:{" "}
                     {preDiagnostico.columnasObligatoriasFaltantes.join(", ")}
                   </p>
                 )}
                 {preDiagnostico.columnasRecomendadasFaltantes.length > 0 && (
-                  <p className="mt-1 text-amber-700">
+                  <p className="mt-1 text-amber-700 dark:text-amber-300">
                     Recomendadas faltantes:{" "}
                     {preDiagnostico.columnasRecomendadasFaltantes.join(", ")}
                   </p>
@@ -244,7 +240,7 @@ export default function DiagnosticoExcelModal({
               </div>
 
               {preDiagnostico.vistaPrevia.length > 0 && (
-                <div className="rounded-xl border">
+                <div className="rounded-xl border border-line">
                   <div className="border-b border-line bg-canvas px-3 py-2 text-sm font-semibold text-ink">
                     Vista previa de filas
                   </div>
@@ -264,7 +260,7 @@ export default function DiagnosticoExcelModal({
                             Fila {item.fila}: {item.nombre}
                           </p>
                           {item.detalle && (
-                            <p className="text-red-700">{item.detalle}</p>
+                            <p className="text-red-700 dark:text-red-300">{item.detalle}</p>
                           )}
                         </div>
                       </li>
@@ -274,16 +270,16 @@ export default function DiagnosticoExcelModal({
               )}
 
               {preDiagnostico.problemas.length > 0 && (
-                <div className="rounded-xl border border-amber-100">
-                  <div className="border-b border-line border-amber-100 bg-accent-soft px-3 py-2 text-sm font-semibold text-amber-900">
+                <div className="rounded-xl border border-line">
+                  <div className="alert-warning rounded-none border-x-0 border-t-0 px-3 py-2 text-sm font-semibold">
                     Observaciones del análisis (
                     {preDiagnostico.problemas.length})
                   </div>
-                  <ul className="max-h-44 space-y-1 overflow-y-auto px-3 py-2 text-sm text-amber-950">
+                  <ul className="max-h-44 space-y-1 overflow-y-auto px-3 py-2 text-sm text-ink">
                     {preDiagnostico.problemas.map((p, i) => (
                       <li
                         key={i}
-                        className="rounded bg-accent-soft/70 px-2 py-1 whitespace-pre-wrap"
+                        className="rounded bg-surface-2 px-2 py-1 whitespace-pre-wrap"
                       >
                         {p}
                       </li>
@@ -297,23 +293,11 @@ export default function DiagnosticoExcelModal({
           {resultado && (
             <div className="space-y-3">
               <div
-                className={`rounded-xl border px-4 py-3 ${
-                  exito
-                    ? "border-green-200 bg-green-50"
-                    : parcial
-                    ? "border-amber-200 bg-accent-soft"
-                    : "border-red-200 bg-red-50"
-                }`}
+                className={
+                  exito ? "alert-success" : parcial ? "alert-warning" : "alert-error"
+                }
               >
-                <p
-                  className={`text-base font-semibold ${
-                    exito
-                      ? "text-green-800"
-                      : parcial
-                      ? "text-amber-800"
-                      : "text-red-800"
-                  }`}
-                >
+                <p className="text-base font-semibold">
                   {exito && "Resultado final: carga exitosa"}
                   {parcial && "Resultado final: con observaciones"}
                   {fallo && "Resultado final: no se guardó nada"}
@@ -324,27 +308,23 @@ export default function DiagnosticoExcelModal({
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                <div className="rounded-xl border bg-surface p-3 text-center">
+                <div className="rounded-xl border border-line bg-surface p-3 text-center">
                   <p className="text-2xl font-bold text-ink">{total}</p>
-                  <p className="text-xs text-muted">Filas leídas</p>
+                  <p className="text-sm text-muted">Filas leídas</p>
                 </div>
-                <div className="rounded-xl border border-green-100 bg-green-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-green-700">
-                    {resultado.guardados}
-                  </p>
-                  <p className="text-xs text-green-700">Bien / guardados</p>
+                <div className="alert-success p-3 text-center">
+                  <p className="text-2xl font-bold">{resultado.guardados}</p>
+                  <p className="text-sm">Bien / guardados</p>
                 </div>
-                <div className="rounded-xl border border-red-100 bg-red-50 p-3 text-center">
-                  <p className="text-2xl font-bold text-red-700">
-                    {resultado.errores}
-                  </p>
-                  <p className="text-xs text-red-700">Mal / con error</p>
+                <div className="alert-error p-3 text-center">
+                  <p className="text-2xl font-bold">{resultado.errores}</p>
+                  <p className="text-sm">Mal / con error</p>
                 </div>
               </div>
 
               {resultado.itemsOk && resultado.itemsOk.length > 0 && (
-                <div className="rounded-xl border border-green-100">
-                  <div className="border-b border-line border-green-100 bg-green-50 px-3 py-2 text-sm font-semibold text-green-800">
+                <div className="rounded-xl border border-line">
+                  <div className="alert-success rounded-none border-x-0 border-t-0 px-3 py-2 text-sm font-semibold">
                     {entidadPlural} guardados correctamente (
                     {resultado.itemsOk.length})
                   </div>
@@ -363,15 +343,15 @@ export default function DiagnosticoExcelModal({
 
               {resultado.detallesErrores &&
                 resultado.detallesErrores.length > 0 && (
-                  <div className="rounded-xl border border-red-100">
-                    <div className="border-b border-line border-red-100 bg-red-50 px-3 py-2 text-sm font-semibold text-red-800">
+                  <div className="rounded-xl border border-line">
+                    <div className="alert-error rounded-none border-x-0 border-t-0 px-3 py-2 text-sm font-semibold">
                       Detalle de errores ({resultado.detallesErrores.length})
                     </div>
-                    <ul className="max-h-52 space-y-1 overflow-y-auto px-3 py-2 text-sm text-red-800">
+                    <ul className="max-h-52 space-y-1 overflow-y-auto px-3 py-2 text-sm text-red-700 dark:text-red-300">
                       {resultado.detallesErrores.map((err, i) => (
                         <li
                           key={i}
-                          className="rounded bg-red-50/80 px-2 py-1 whitespace-pre-wrap"
+                          className="rounded bg-surface-2 px-2 py-1 whitespace-pre-wrap"
                         >
                           {err}
                         </li>
@@ -383,12 +363,12 @@ export default function DiagnosticoExcelModal({
           )}
         </div>
 
-        <div className="flex flex-wrap justify-end gap-2 border-t px-5 py-4">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-line px-5 py-4">
           <button
             type="button"
             disabled={cargando || analizando}
             onClick={resetYCerrar}
-            className="rounded-xl border border-line px-4 py-2 text-sm hover:bg-canvas disabled:opacity-60"
+            className="btn-secondary"
           >
             {resultado ? "Cerrar" : "Cancelar"}
           </button>
@@ -401,7 +381,7 @@ export default function DiagnosticoExcelModal({
               Boolean(preDiagnostico && !preDiagnostico.puedeProcesar)
             }
             onClick={handleProcesar}
-            className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-brand-fg hover:opacity-90 disabled:opacity-60"
+            className="btn-primary"
           >
             {cargando
               ? "Procesando..."

@@ -386,12 +386,12 @@ export default function Categorias() {
 
           {/* Tabs */}
           <div className="border-b border-line">
-            <nav className="-mb-px flex space-x-8">
+            <nav className="-mb-px flex flex-wrap gap-x-4 gap-y-1 sm:gap-x-8">
               <button
                 onClick={() => handleTabChange("categorias")}
                 className={`py-4 px-1 border-b border-line-2 font-medium text-sm ${
                   activeTab === "categorias"
-                    ? "border-b border-brand text-brand"
+                    ? "border-b-2 border-brand text-ink"
                     : "border-transparent text-muted hover:text-ink hover:border-line"
                 }`}
               >
@@ -401,7 +401,7 @@ export default function Categorias() {
                 onClick={() => handleTabChange("musculos")}
                 className={`py-4 px-1 border-b border-line-2 font-medium text-sm ${
                   activeTab === "musculos"
-                    ? "border-b border-brand text-brand"
+                    ? "border-b-2 border-brand text-ink"
                     : "border-transparent text-muted hover:text-ink hover:border-line"
                 }`}
               >
@@ -411,7 +411,7 @@ export default function Categorias() {
                 onClick={() => handleTabChange("equipos")}
                 className={`py-4 px-1 border-b border-line-2 font-medium text-sm ${
                   activeTab === "equipos"
-                    ? "border-b border-brand text-brand"
+                    ? "border-b-2 border-brand text-ink"
                     : "border-transparent text-muted hover:text-ink hover:border-line"
                 }`}
               >
@@ -421,7 +421,7 @@ export default function Categorias() {
           </div>
         </div>
 
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-2xl font-semibold text-ink">
               {getTitle()}
@@ -447,7 +447,7 @@ export default function Categorias() {
               });
               setShowModal(true);
             }}
-            className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+            className="btn-primary"
           >
             {getNewButtonLabel()}
           </button>
@@ -467,14 +467,14 @@ export default function Categorias() {
                 setResultadoExcel(null);
                 setShowExcelModal(true);
               }}
-              className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+              className="btn-primary"
             >
               Cargar Excel
             </button>
             <button
               type="button"
               onClick={() => setShowDeleteAllModal(true)}
-              className="px-4 py-2 bg-red-600 text-white rounded-xl hover:opacity-90"
+              className="btn-danger"
             >
               Eliminar Todos
             </button>
@@ -490,7 +490,7 @@ export default function Categorias() {
         </div>
 
         {loading ? (
-          <div className="text-center py-8">Cargando...</div>
+          <div className="space-y-3 py-4" aria-busy="true" aria-label="Cargando"><div className="skeleton h-16" /><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {getCurrentItems().map((item) => {
@@ -502,7 +502,7 @@ export default function Categorias() {
                   (item as Musculo | Equipo).iconoUrl;
 
               return (
-                <div key={itemId} className="bg-surface rounded-xl shadow-panel dark:shadow-panel-dark p-6">
+                <div key={itemId} className="panel-card p-6">
                   {imagenUrl && (
                     <img
                       src={imagenUrl}
@@ -519,13 +519,13 @@ export default function Categorias() {
                   <div className="flex space-x-2">
                     <button
                       onClick={() => handleEdit(item)}
-                      className="flex-1 px-3 py-2 bg-brand text-brand-fg rounded hover:opacity-90"
+                      className="btn-primary flex-1"
                     >
                       Editar
                     </button>
                     <button
                       onClick={() => setIdAEliminar(itemId)}
-                      className="flex-1 px-3 py-2 bg-red-600 text-white rounded hover:opacity-90"
+                      className="btn-danger flex-1"
                     >
                       Eliminar
                     </button>
@@ -580,8 +580,8 @@ export default function Categorias() {
         />
 
         {showModal && (
-          <div className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-surface rounded-xl p-6 w-full max-w-md max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 bg-black/55 flex items-center justify-center z-50 p-4">
+            <div className="panel-card max-h-[90vh] w-full max-w-md overflow-y-auto p-6">
               <h2 className="text-2xl font-bold mb-4">
                 {editing ? "Editar" : activeTab === "categorias" ? "Nueva" : "Nuevo"}{" "}
                 {activeTab === "categorias"
@@ -601,7 +601,7 @@ export default function Categorias() {
                     onChange={(e) =>
                       setFormData({ ...formData, nombre: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     required
                   />
                 </div>
@@ -614,7 +614,7 @@ export default function Categorias() {
                     onChange={(e) =>
                       setFormData({ ...formData, descripcion: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     rows={3}
                   />
                 </div>
@@ -665,7 +665,7 @@ export default function Categorias() {
                             setQuitarImagen(true);
                             setImagenArchivo(null);
                           }}
-                          className="mt-2 inline-flex items-center rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100"
+                          className="btn-danger mt-2"
                         >
                           Quitar imagen
                         </button>
@@ -684,7 +684,7 @@ export default function Categorias() {
                             imagenUrl: e.target.value,
                           })
                         }
-                        className="w-full px-3 py-2 border border-line rounded-xl"
+                        className="input-field"
                         placeholder="https://..."
                       />
                     </div>
@@ -700,7 +700,7 @@ export default function Categorias() {
                       onChange={(e) =>
                         setFormData({ ...formData, iconoUrl: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                     />
                   </div>
                 )}
@@ -712,14 +712,14 @@ export default function Categorias() {
                       setEditing(null);
                       resetImagenState();
                     }}
-                    className="flex-1 px-4 py-2 border border-line rounded-xl hover:bg-canvas"
+                    className="btn-secondary flex-1"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={guardando}
-                    className="flex-1 px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90 disabled:opacity-60"
+                    className="btn-primary flex-1"
                   >
                     {guardando ? "Guardando..." : "Guardar"}
                   </button>

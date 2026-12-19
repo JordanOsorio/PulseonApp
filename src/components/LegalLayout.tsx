@@ -13,10 +13,8 @@ export default function LegalLayout({ tituloPagina, children }: Props) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.documentElement.classList.add("legal-public");
     document.title = tituloPagina;
     return () => {
-      document.documentElement.classList.remove("legal-public");
       document.title = "Pulse-On";
     };
   }, [tituloPagina]);

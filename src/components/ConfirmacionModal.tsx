@@ -25,26 +25,22 @@ export default function ConfirmacionModal({
 
   return (
     <div
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-black/55 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onCancelar();
       }}
     >
       <div className="panel-card w-full max-w-md p-5 sm:p-6">
         <h2
-          className={`mb-3 font-display text-xl font-semibold ${
+          className={`mb-3 text-xl font-semibold ${
             peligroso ? "text-red-600 dark:text-red-400" : "text-ink"
           }`}
         >
           {titulo}
         </h2>
         <div className="mb-6 text-sm text-muted">{mensaje}</div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={onCancelar}
-            className="btn-secondary flex-1"
-          >
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <button type="button" onClick={onCancelar} className="btn-secondary flex-1">
             {textoCancelar}
           </button>
           <button

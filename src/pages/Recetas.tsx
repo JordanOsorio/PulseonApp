@@ -486,7 +486,7 @@ export default function Recetas() {
           </div>
           <button
             onClick={abrirCrear}
-            className="bg-brand text-brand-fg px-4 py-2 rounded-xl hover:opacity-90 text-sm"
+            className="btn-primary"
           >
             + Nueva receta
           </button>
@@ -515,7 +515,7 @@ export default function Recetas() {
                   });
                 }
               }}
-              className="px-4 py-2 bg-green-600 text-white rounded-xl hover:opacity-90"
+              className="btn-secondary"
             >
               Descargar plantilla Excel
             </button>
@@ -525,13 +525,13 @@ export default function Recetas() {
                 setResultadoExcel(null);
                 setShowExcelModal(true);
               }}
-              className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+              className="btn-primary"
             >
               Seleccionar Archivo Excel
             </button>
             <button
               onClick={() => setShowDeleteAll(true)}
-              className="px-4 py-2 bg-red-600 text-white rounded-xl hover:opacity-90"
+              className="btn-danger"
               disabled={recetas.length === 0}
             >
               Eliminar Todas
@@ -545,7 +545,7 @@ export default function Recetas() {
             <select
               value={filtroMomento}
               onChange={(e) => setFiltroMomento(e.target.value)}
-              className="border border-line rounded-md px-3 py-2 text-sm bg-surface"
+              className="input-field"
             >
               <option value="">Todos los momentos</option>
               {MOMENTOS.map((m) => (
@@ -565,9 +565,9 @@ export default function Recetas() {
         </div>
 
         {loading ? (
-          <p className="text-muted">Cargando...</p>
+          <div className="space-y-3 py-4" aria-busy="true" aria-label="Cargando"><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
         ) : recetas.length === 0 ? (
-          <div className="bg-surface border rounded-xl p-8 text-center text-muted">
+          <div className="panel-card p-8 text-center text-muted">
             Todavía no hay recetas. Crea una como “Tallarines con salsa”.
           </div>
         ) : (
@@ -575,7 +575,7 @@ export default function Recetas() {
             {recetas.map((receta) => (
               <div
                 key={receta.idReceta}
-                className="bg-surface border rounded-xl overflow-hidden shadow-panel dark:shadow-panel-dark"
+                className="panel-card overflow-hidden"
               >
                 {receta.imagenStorageUrl ? (
                   <img
@@ -591,7 +591,7 @@ export default function Recetas() {
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
                     <h3 className="font-semibold text-ink">{receta.nombre}</h3>
-                    <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-brand-soft text-brand capitalize">
+                    <span className="badge-moment shrink-0">
                       {receta.momento || "—"}
                     </span>
                   </div>
@@ -629,7 +629,7 @@ export default function Recetas() {
                         setSelected(receta);
                         setShowDetails(true);
                       }}
-                      className="text-brand hover:opacity-80 focus:outline-none"
+                      className="text-ink hover:opacity-80 focus:outline-none"
                       title="Ver detalles"
                     >
                       <svg
@@ -704,8 +704,8 @@ export default function Recetas() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-start justify-center overflow-y-auto p-4">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-2xl my-8">
+        <div className="fixed inset-0 z-40 bg-black/55 flex items-start justify-center overflow-y-auto p-4">
+          <div className="panel-card my-8 w-full max-w-2xl">
             <div className="px-5 py-4 border-b border-line flex justify-between items-center">
               <h2 className="text-lg font-semibold">
                 {editing ? "Editar receta" : "Nueva receta"}
@@ -729,7 +729,7 @@ export default function Recetas() {
                     onChange={(e) =>
                       setFormData((p) => ({ ...p, nombre: e.target.value }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="input-field"
                     placeholder="Tallarines con salsa"
                   />
                 </div>
@@ -742,7 +742,7 @@ export default function Recetas() {
                     onChange={(e) =>
                       setFormData((p) => ({ ...p, momento: e.target.value }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm bg-surface"
+                    className="input-field"
                   >
                     {MOMENTOS.map((m) => (
                       <option key={m} value={m}>
@@ -763,7 +763,7 @@ export default function Recetas() {
                     onChange={(e) =>
                       setFormData((p) => ({ ...p, codigo: e.target.value }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="input-field"
                     placeholder="Vacío = se genera solo (almuerzo-tallarines...)"
                   />
                 </div>
@@ -779,7 +779,7 @@ export default function Recetas() {
                         porcionDescripcion: e.target.value,
                       }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="input-field"
                     placeholder="1 plato, 1 bowl, 2 huevos..."
                   />
                 </div>
@@ -795,7 +795,7 @@ export default function Recetas() {
                     setFormData((p) => ({ ...p, descripcion: e.target.value }))
                   }
                   rows={2}
-                  className="w-full border rounded-md px-3 py-2 text-sm"
+                  className="input-field"
                   placeholder="Qué es el plato (una línea)"
                 />
               </div>
@@ -810,7 +810,7 @@ export default function Recetas() {
                     setFormData((p) => ({ ...p, preparacion: e.target.value }))
                   }
                   rows={4}
-                  className="w-full border rounded-md px-3 py-2 text-sm"
+                  className="input-field"
                   placeholder={"1. Paso uno\n2. Paso dos"}
                 />
               </div>
@@ -831,7 +831,7 @@ export default function Recetas() {
                           e.target.value === "" ? "" : Number(e.target.value),
                       }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="input-field"
                   />
                 </div>
                 <div>
@@ -849,7 +849,7 @@ export default function Recetas() {
                           e.target.value === "" ? "" : Number(e.target.value),
                       }))
                     }
-                    className="w-full border rounded-md px-3 py-2 text-sm"
+                    className="input-field"
                   />
                 </div>
               </div>
@@ -893,7 +893,7 @@ export default function Recetas() {
                                 : Number(e.target.value),
                           }))
                         }
-                        className="w-full border rounded-md px-2 py-1.5 text-sm"
+                        className="input-compact"
                       />
                     </div>
                   ))}
@@ -954,7 +954,7 @@ export default function Recetas() {
                   <h3 className="font-medium text-ink">Ingredientes</h3>
                   <button
                     type="button"
-                    className="text-sm text-brand"
+                    className="text-sm text-ink"
                     onClick={() =>
                       setFormData((p) => ({
                         ...p,
@@ -975,7 +975,7 @@ export default function Recetas() {
                   value={filtroAlimento}
                   onChange={(e) => setFiltroAlimento(e.target.value)}
                   placeholder="Buscar alimento para agregar (ej: pollo, arroz)..."
-                  className="w-full border rounded-md px-3 py-1.5 text-sm mb-1"
+                  className="input-compact mb-1"
                 />
                 <p className="text-xs text-muted mb-3">
                   Solo acota el desplegable “Elige un alimento…”. No filtra las
@@ -986,7 +986,7 @@ export default function Recetas() {
                   {formData.ingredientes.map((ing, idx) => (
                     <div
                       key={ing.key}
-                      className="border rounded-md p-3 bg-canvas space-y-2"
+                      className="space-y-2 rounded-xl border border-line bg-canvas p-3"
                     >
                       <div className="flex justify-between items-center">
                         <span className="text-xs font-medium text-muted">
@@ -1047,7 +1047,7 @@ export default function Recetas() {
                               unidad: al?.baseUnidad || ing.unidad || "g",
                             });
                           }}
-                          className="w-full border rounded-md px-2 py-1.5 text-sm bg-surface"
+                          className="input-compact"
                         >
                           <option value="">Elige un alimento...</option>
                           {alimentosFiltrados.map((a) => (
@@ -1069,7 +1069,7 @@ export default function Recetas() {
                               })
                             }
                             placeholder="Nombre alimento"
-                            className="border rounded-md px-2 py-1.5 text-sm"
+                            className="input-compact"
                           />
                           <select
                             value={
@@ -1091,7 +1091,7 @@ export default function Recetas() {
                                 });
                               }
                             }}
-                            className="border rounded-md px-2 py-1.5 text-sm bg-surface"
+                            className="input-compact"
                           >
                             <option value="">Elige categoría...</option>
                             {categoriasAlimento.map((nombre) => (
@@ -1110,7 +1110,7 @@ export default function Recetas() {
                                 })
                               }
                               placeholder="Nombre de la categoría nueva"
-                              className="col-span-2 border rounded-md px-2 py-1.5 text-sm"
+                              className="input-compact col-span-2"
                             />
                           )}
                         </div>
@@ -1131,7 +1131,7 @@ export default function Recetas() {
                             })
                           }
                           placeholder="Cantidad"
-                          className="border rounded-md px-2 py-1.5 text-sm"
+                          className="input-compact"
                         />
                         <input
                           value={ing.unidad}
@@ -1141,7 +1141,7 @@ export default function Recetas() {
                             })
                           }
                           placeholder="Unidad"
-                          className="border rounded-md px-2 py-1.5 text-sm"
+                          className="input-compact"
                         />
                         <input
                           value={ing.notas}
@@ -1151,7 +1151,7 @@ export default function Recetas() {
                             })
                           }
                           placeholder="Notas"
-                          className="border rounded-md px-2 py-1.5 text-sm"
+                          className="input-compact"
                         />
                       </div>
                     </div>
@@ -1163,7 +1163,7 @@ export default function Recetas() {
             <div className="px-5 py-4 border-t flex justify-end gap-2">
               <button
                 onClick={() => setShowForm(false)}
-                className="px-4 py-2 text-sm text-ink"
+                className="btn-secondary"
                 disabled={guardando}
               >
                 Cancelar
@@ -1171,7 +1171,7 @@ export default function Recetas() {
               <button
                 onClick={guardar}
                 disabled={guardando}
-                className="px-4 py-2 text-sm bg-brand text-brand-fg rounded-md hover:opacity-90 disabled:opacity-50"
+                className="btn-primary"
               >
                 {guardando ? "Guardando..." : "Guardar"}
               </button>
@@ -1181,8 +1181,8 @@ export default function Recetas() {
       )}
 
       {showDetails && selected && (
-        <div className="fixed inset-0 z-40 bg-black/55 backdrop-blur-sm flex items-start justify-center overflow-y-auto p-4">
-          <div className="bg-surface rounded-xl shadow-xl w-full max-w-lg my-8">
+        <div className="fixed inset-0 z-40 bg-black/55 flex items-start justify-center overflow-y-auto p-4">
+          <div className="panel-card my-8 w-full max-w-lg">
             <div className="px-5 py-4 border-b border-line flex justify-between items-center">
               <h2 className="text-lg font-semibold">{selected.nombre}</h2>
               <button
@@ -1258,7 +1258,7 @@ export default function Recetas() {
                   setShowDetails(false);
                   abrirEditar(selected);
                 }}
-                className="px-4 py-2 text-sm bg-brand text-brand-fg rounded-md"
+                className="btn-primary"
               >
                 Editar
               </button>

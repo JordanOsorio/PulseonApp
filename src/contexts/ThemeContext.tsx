@@ -17,7 +17,7 @@ type ThemeContextValue = {
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function leerTemaInicial(): Theme {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const guardado = localStorage.getItem("pulseon-theme");
   if (guardado === "light" || guardado === "dark") return guardado;
   return "dark";

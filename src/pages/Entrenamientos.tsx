@@ -437,7 +437,7 @@ export default function Entrenamientos() {
   return (
     <Layout>
       <div className="space-y-6">
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="panel-header">Ejercicios</h1>
             <p className="mt-2 text-muted">
@@ -447,7 +447,7 @@ export default function Entrenamientos() {
           <button
             type="button"
             onClick={abrirNuevo}
-            className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+            className="btn-primary"
           >
             + Nuevo ejercicio
           </button>
@@ -481,7 +481,7 @@ export default function Entrenamientos() {
                   });
                 }
               }}
-              className="px-4 py-2 bg-green-600 text-white rounded-xl hover:opacity-90"
+              className="btn-secondary"
             >
               Descargar plantilla Excel
             </button>
@@ -491,13 +491,13 @@ export default function Entrenamientos() {
                 setResultadoExcel(null);
                 setShowExcelModal(true);
               }}
-              className="px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90"
+              className="btn-primary"
             >
               Seleccionar Archivo Excel
             </button>
             <button
               onClick={() => setShowDeleteAllModal(true)}
-              className="px-4 py-2 bg-red-600 text-white rounded-xl hover:opacity-90"
+              className="btn-danger"
             >
               Eliminar Todos
             </button>
@@ -505,7 +505,7 @@ export default function Entrenamientos() {
         </div>
 
         <div className="panel-card p-6 mb-6">
-          <div className="flex justify-between items-center mb-4">
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-xl font-semibold">
               Lista de Ejercicios ({total})
             </h2>
@@ -519,7 +519,7 @@ export default function Entrenamientos() {
           </div>
 
           {loading ? (
-            <div className="text-center py-8">Cargando...</div>
+            <div className="space-y-3 py-4" aria-busy="true" aria-label="Cargando"><div className="skeleton h-16" /><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
           ) : ejercicios.length === 0 ? (
             <div className="text-center py-8 text-muted">
               No hay ejercicios cargados
@@ -534,7 +534,7 @@ export default function Entrenamientos() {
                 return (
                   <div
                     key={ejercicio.idEjercicio}
-                    className="bg-surface border rounded-xl overflow-hidden shadow-panel dark:shadow-panel-dark flex flex-col"
+                    className="panel-card overflow-hidden flex flex-col"
                   >
                     {thumb ? (
                       <img
@@ -567,7 +567,7 @@ export default function Entrenamientos() {
                           : "Sin músculos"}
                       </p>
                       {ejercicio.videoStorageUrl && (
-                        <p className="text-[10px] text-brand mt-1">Video</p>
+                        <p className="mt-1 text-sm text-muted">Video</p>
                       )}
                       <div className="mt-auto pt-2 flex items-center gap-2">
                         <button
@@ -576,7 +576,7 @@ export default function Entrenamientos() {
                             setSelectedEjercicio(ejercicio);
                             setShowDetailsModal(true);
                           }}
-                          className="text-brand hover:opacity-80 focus:outline-none"
+                          className="text-ink hover:opacity-80 focus:outline-none"
                           title="Ver detalles"
                         >
                           <svg
@@ -699,7 +699,7 @@ export default function Entrenamientos() {
                           onClick={() => setCurrentPage(page)}
                           className={`px-3 py-2 border rounded-xl ${
                             currentPage === page
-                              ? "bg-brand text-brand-fg border-b border-brand"
+                              ? "bg-brand text-brand-fg border-brand"
                               : "border-line hover:bg-canvas"
                           }`}
                         >
@@ -727,7 +727,7 @@ export default function Entrenamientos() {
         {/* Modal de Detalles */}
         {showDetailsModal && selectedEjercicio && (
           <div 
-            className="fixed inset-0 bg-gray-600 bg-opacity-50 z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 setShowDetailsModal(false);
@@ -735,7 +735,7 @@ export default function Entrenamientos() {
               }
             }}
           >
-            <div className="bg-surface rounded-xl shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col">
+            <div className="panel-card flex max-h-[90vh] w-full max-w-4xl flex-col">
               {/* Header fijo */}
               <div className="flex justify-between items-center p-4 sm:p-6 border-b border-line flex-shrink-0">
                 <h3 className="text-xl sm:text-2xl font-bold text-ink pr-4">
@@ -746,7 +746,7 @@ export default function Entrenamientos() {
                     setShowDetailsModal(false);
                     setSelectedEjercicio(null);
                   }}
-                  className="text-gray-400 hover:text-muted flex-shrink-0"
+                  className="text-muted hover:text-ink flex-shrink-0"
                   aria-label="Cerrar"
                 >
                   <svg
@@ -812,7 +812,7 @@ export default function Entrenamientos() {
                           {selectedEjercicio.tiposMedicion.map((tipo) => (
                             <span
                               key={tipo}
-                              className="px-2 sm:px-3 py-1 bg-brand-soft text-brand rounded-full text-xs sm:text-sm capitalize"
+                              className="badge-moment"
                             >
                               {tipo === "repeticion" ? "Repetición" : tipo === "tiempo" ? "Tiempo" : "Peso"}
                             </span>
@@ -851,7 +851,7 @@ export default function Entrenamientos() {
                           href={selectedEjercicio.videoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-sm sm:text-base font-medium text-brand hover:underline break-all"
+                          className="link-accent break-all text-sm sm:text-base"
                         >
                           Ver video
                         </a>
@@ -894,14 +894,14 @@ export default function Entrenamientos() {
                           {selectedEjercicio.musculos.map((m) => (
                             <span
                               key={m.musculo.idMusculo}
-                              className="px-2 sm:px-3 py-1 bg-blue-100 text-brand rounded-full text-xs sm:text-sm"
+                              className="badge-moment"
                             >
                               {m.musculo.nombre}
                             </span>
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs sm:text-sm text-gray-400 italic">
+                        <p className="text-sm text-muted italic">
                           No hay músculos asignados
                         </p>
                       )}
@@ -923,7 +923,7 @@ export default function Entrenamientos() {
                           ))}
                         </div>
                       ) : (
-                        <p className="text-xs sm:text-sm text-gray-400 italic">
+                        <p className="text-sm text-muted italic">
                           No hay equipos asignados
                         </p>
                       )}
@@ -975,7 +975,7 @@ export default function Entrenamientos() {
                     setShowDetailsModal(false);
                     setSelectedEjercicio(null);
                   }}
-                  className="px-4 py-2 bg-surface-2 text-ink rounded-xl hover:bg-gray-700 text-sm sm:text-base"
+                  className="btn-secondary"
                 >
                   Cerrar
                 </button>
@@ -1024,14 +1024,14 @@ export default function Entrenamientos() {
         {/* Modal de Edición */}
         {showEditModal && (
           <div 
-            className="fixed inset-0 bg-black/55 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            className="fixed inset-0 bg-black/55 flex items-center justify-center z-50 p-4"
             onClick={(e) => {
               if (e.target === e.currentTarget) {
                 cerrarEdicion();
               }
             }}
           >
-            <div className="bg-surface rounded-xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div className="panel-card flex max-h-[90vh] w-full max-w-2xl flex-col">
               <form onSubmit={handleSubmit} className="flex flex-col flex-1 min-h-0">
                 <div className="overflow-y-auto flex-1 p-4 sm:p-6">
                   <h2 className="text-xl sm:text-2xl font-bold mb-4">
@@ -1048,7 +1048,7 @@ export default function Entrenamientos() {
                     onChange={(e) =>
                       setFormData({ ...formData, nombre: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     required
                   />
                 </div>
@@ -1061,7 +1061,7 @@ export default function Entrenamientos() {
                     onChange={(e) =>
                       setFormData({ ...formData, descripcion: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                     rows={3}
                   />
                 </div>
@@ -1079,7 +1079,7 @@ export default function Entrenamientos() {
                       setFormData({ ...formData, videoUrl: e.target.value })
                     }
                     placeholder="https://..."
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                   />
                   <p className="mt-1 text-xs text-muted">
                     Enlace externo, por ejemplo YouTube o Vimeo.
@@ -1126,7 +1126,7 @@ export default function Entrenamientos() {
                         setQuitarImagen(true);
                         setImagenArchivo(null);
                       }}
-                      className="mt-3 inline-flex items-center rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100"
+                      className="btn-danger mt-3"
                     >
                       Quitar imagen
                     </button>
@@ -1165,7 +1165,7 @@ export default function Entrenamientos() {
                         setQuitarVideo(true);
                         setVideoArchivo(null);
                       }}
-                      className="mt-3 inline-flex items-center rounded-xl border border-red-200 bg-red-50 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-100"
+                      className="btn-danger mt-3"
                     >
                       Quitar video
                     </button>
@@ -1180,7 +1180,7 @@ export default function Entrenamientos() {
                     onChange={(e) =>
                       setFormData({ ...formData, idCategoria: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                   >
                     <option value="">Sin categoría</option>
                     {categorias.map((cat) => (
@@ -1199,7 +1199,7 @@ export default function Entrenamientos() {
                     onChange={(e) =>
                       setFormData({ ...formData, nivelDificultad: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                   >
                     <option value="sin_nivel">Sin nivel</option>
                     <option value="preparatorio">Preparatorio</option>
@@ -1216,7 +1216,7 @@ export default function Entrenamientos() {
                     onChange={(e) =>
                       setFormData({ ...formData, tipoEjercicio: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-line rounded-xl"
+                    className="input-field"
                   >
                     <option value="sin_tipo">Sin tipo</option>
                     <option value="dinamicos">Dinámicos</option>
@@ -1256,7 +1256,7 @@ export default function Entrenamientos() {
                               });
                             }
                           }}
-                          className="rounded border-line text-brand focus:ring-brand/40"
+                          className="rounded border-line"
                         />
                         <span className="text-sm text-ink capitalize">
                           {tipo === "repeticion" ? "Repetición" : tipo === "tiempo" ? "Tiempo" : "Peso"}
@@ -1280,7 +1280,7 @@ export default function Entrenamientos() {
                           repeticiones: e.target.value ? parseInt(e.target.value) : undefined,
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       placeholder="Ej: 10"
                     />
                   </div>
@@ -1300,7 +1300,7 @@ export default function Entrenamientos() {
                           tiempoSegundos: e.target.value ? parseInt(e.target.value) : undefined,
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       placeholder="Ej: 30"
                     />
                   </div>
@@ -1321,7 +1321,7 @@ export default function Entrenamientos() {
                           pesoKg: e.target.value ? parseFloat(e.target.value) : undefined,
                         })
                       }
-                      className="w-full px-3 py-2 border border-line rounded-xl"
+                      className="input-field"
                       placeholder="Ej: 20.5"
                     />
                   </div>
@@ -1364,7 +1364,7 @@ export default function Entrenamientos() {
                                 });
                               }
                             }}
-                            className="rounded border-line text-brand focus:ring-brand/40"
+                            className="rounded border-line"
                           />
                           <span className="text-sm text-ink">
                             {musculo.nombre}
@@ -1410,7 +1410,7 @@ export default function Entrenamientos() {
                                 });
                               }
                             }}
-                            className="rounded border-line text-brand focus:ring-brand/40"
+                            className="rounded border-line"
                           />
                           <span className="text-sm text-ink">
                             {equipo.nombre}
@@ -1426,14 +1426,14 @@ export default function Entrenamientos() {
                   <button
                     type="button"
                     onClick={cerrarEdicion}
-                    className="flex-1 px-4 py-2 border border-line rounded-xl hover:bg-canvas text-sm sm:text-base"
+                    className="btn-secondary flex-1"
                   >
                     Cancelar
                   </button>
                   <button
                     type="submit"
                     disabled={guardando}
-                    className="flex-1 px-4 py-2 bg-brand text-brand-fg rounded-xl hover:opacity-90 text-sm sm:text-base disabled:opacity-60"
+                    className="btn-primary flex-1"
                   >
                     {guardando ? "Guardando..." : "Guardar"}
                   </button>

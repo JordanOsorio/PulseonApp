@@ -11,6 +11,8 @@ export default {
         ink: "rgb(var(--ink) / <alpha-value>)",
         muted: "rgb(var(--muted) / <alpha-value>)",
         line: "rgb(var(--line) / <alpha-value>)",
+        link: "rgb(var(--link) / <alpha-value>)",
+        field: "rgb(var(--input) / <alpha-value>)",
         brand: {
           DEFAULT: "rgb(var(--brand) / <alpha-value>)",
           soft: "rgb(var(--brand-soft) / <alpha-value>)",
@@ -22,13 +24,12 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Source Sans 3"', "system-ui", "sans-serif"],
-        display: ['"Outfit"', "system-ui", "sans-serif"],
+        sans: ["Manrope", "system-ui", "sans-serif"],
+        display: ["Manrope", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        panel: "0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px rgb(15 23 42 / 0.06)",
-        "panel-dark":
-          "0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35)",
+        panel: "none",
+        "panel-dark": "none",
       },
     },
   },

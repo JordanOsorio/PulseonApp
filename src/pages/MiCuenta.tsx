@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useTheme } from "../contexts/ThemeContext";
+import { usePageTitle } from "../hooks/usePageTitle";
 import api from "../services/api";
 
 type Perfil = {
@@ -24,6 +25,7 @@ export default function MiCuenta() {
   const [confirmText, setConfirmText] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  usePageTitle("Mi cuenta");
 
   useEffect(() => {
     if (isAdmin) {
@@ -62,22 +64,18 @@ export default function MiCuenta() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <div
-        aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand/20 via-canvas to-canvas" />
-      </div>
-
-      <header className="mx-auto flex max-w-xl items-center justify-between px-4 py-6">
-        <div className="font-display text-xl font-bold">Pulseon</div>
-        <div className="flex items-center gap-2">
-          <button type="button" className="btn-secondary text-xs" onClick={toggleTheme}>
+      <header className="mx-auto flex max-w-xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <Link to="/mi-cuenta" className="brand-lockup">
+          <img src="/pulseon/logo.png" alt="" width={36} height={36} />
+          <span>Pulse-On</span>
+        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="btn-secondary" onClick={toggleTheme}>
             {theme === "dark" ? "Modo claro" : "Modo oscuro"}
           </button>
           <button
             type="button"
-            className="btn-secondary text-xs"
+            className="btn-secondary"
             onClick={async () => {
               await logout();
               navigate("/login");
@@ -90,12 +88,7 @@ export default function MiCuenta() {
 
       <main className="mx-auto max-w-xl space-y-6 px-4 pb-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand">
-            Mi cuenta
-          </p>
-          <h1 className="font-display text-3xl font-bold tracking-tight">
-            Datos básicos
-          </h1>
+          <h1 className="text-3xl font-bold tracking-tight">Datos básicos</h1>
           <p className="mt-2 text-muted">
             Aquí puedes ver tu información y eliminar tu cuenta.
           </p>
@@ -103,29 +96,29 @@ export default function MiCuenta() {
 
         <section className="panel-card space-y-3 p-6">
           <div>
-            <p className="text-xs text-muted">Nombre</p>
+            <p className="text-sm text-muted">Nombre</p>
             <p className="font-medium text-ink">
               {perfil?.nombre || user?.nombre || "—"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-muted">Email</p>
+            <p className="text-sm text-muted">Email</p>
             <p className="font-medium text-ink">
               {perfil?.email || user?.email || "—"}
             </p>
           </div>
           <div>
-            <p className="text-xs text-muted">Teléfono</p>
+            <p className="text-sm text-muted">Teléfono</p>
             <p className="font-medium text-ink">{perfil?.telefono || "—"}</p>
           </div>
           <div>
-            <p className="text-xs text-muted">Tipo de perfil</p>
+            <p className="text-sm text-muted">Tipo de perfil</p>
             <p className="font-medium text-ink">Usuario</p>
           </div>
         </section>
 
-        <section className="panel-card space-y-4 border border-red-300/40 p-6">
-          <h2 className="font-display text-lg font-semibold text-red-600 dark:text-red-300">
+        <section className="panel-card space-y-4 border-red-400/40 p-6">
+          <h2 className="text-lg font-semibold text-red-600 dark:text-red-300">
             Eliminar cuenta
           </h2>
           <p className="text-sm text-muted">
@@ -149,27 +142,19 @@ export default function MiCuenta() {
               required
               autoComplete="current-password"
             />
-            {error && (
-              <div className="rounded-xl border border-red-300/60 bg-red-500/10 px-4 py-3 text-sm text-red-700 dark:text-red-300">
-                {error}
-              </div>
-            )}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
-            >
+            {error && <div className="alert-error">{error}</div>}
+            <button type="submit" disabled={loading} className="btn-danger w-full">
               {loading ? "Eliminando…" : "Eliminar mi cuenta"}
             </button>
           </form>
         </section>
 
-        <p className="text-center text-xs text-muted">
-          <Link to="/privacidad" className="text-brand hover:underline">
+        <p className="text-center text-sm text-muted">
+          <Link to="/privacidad" className="link-accent">
             Privacidad
           </Link>
           {" · "}
-          <Link to="/terminos" className="text-brand hover:underline">
+          <Link to="/terminos" className="link-accent">
             Términos
           </Link>
         </p>
