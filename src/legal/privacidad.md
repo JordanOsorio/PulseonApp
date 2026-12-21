@@ -1,6 +1,6 @@
 # Política de privacidad de Pulse-On
 
-Versión candidata para aprobación. Idioma: español. La versión y la fecha de publicación se fijarán al publicar este texto. Esta política no afirma, por sí sola, el cumplimiento de la Ley 19.628 ni de la Ley 21.719.
+Versión 2026.12.21. Idioma: español. Esta política no afirma, por sí sola, el cumplimiento de la Ley 19.628 ni de la Ley 21.719.
 
 Este texto describe el primer lanzamiento en Chile. La aplicación es gratuita y sin publicidad. Gemini está disponible desde el primer día, solo si autorizas cada función. La sincronización de entrenamiento permanece desactivada.
 
@@ -77,7 +77,7 @@ Estos proveedores pueden tratar datos fuera de Chile. La retención de cada prov
 
 **Contabo.** Aloja la aplicación de cuentas y el servicio de IA en Francia.
 
-**Supabase.** Opera la base de datos de la cuenta. El proyecto está en US East, Estados Unidos. Los respaldos de esa base, cuando existan, también quedan en Estados Unidos.
+**Supabase.** Opera la base de datos de la cuenta. El proyecto está en US East, Estados Unidos.
 
 **Google Gemini.** Interviene solo cuando autorizas una función de IA. Si no la autorizas, Pulse-On no envía ese contenido a Gemini. El proyecto de Pulse-On usa la modalidad de pago de Gemini API.
 
@@ -139,7 +139,7 @@ No toda la información desaparece en el mismo momento.
 - Los archivos temporales y la caché de inteligencia artificial de Pulse-On se borran al terminar el trabajo o al vencer el plazo configurado para ese trabajo. Ante un fallo se reintenta un número acotado de veces y el archivo permanece mientras el reintento sigue abierto. Cancelar la espera no detiene una llamada que ya empezó. Esos plazos son de operación, del orden de minutos, y no son una política de conservación de la cuenta.
 - Google puede conservar solicitudes y respuestas de la modalidad de pago durante el periodo limitado que describen sus condiciones, con independencia de la caché breve de Pulse-On.
 - Resend puede conservar el correo transaccional y sus registros durante el plazo que declara ese proveedor.
-- Fracto aprobó una política de respaldo diario de la base, con retención objetivo de 30 días. Esa rotación todavía no está verificada como operativa. Hasta esa verificación, esta política no afirma que un respaldo anterior a 30 días ya haya sido eliminado.
+- La gestión de los respaldos de la base de la cuenta corresponde al encargado de backend. Fracto tiene prevista una política de respaldo diario con retención de 30 días. Esta política no afirma que esa rotación esté verificada como operativa, ni que un respaldo anterior a 30 días ya haya sido eliminado.
 - Una restauración de un respaldo antiguo puede volver a crear una cuenta ya eliminada y un consentimiento ya revocado. Reconciliar esos hechos depende de un procedimiento manual. No es una garantía automática.
 - Pulse-On pide al sistema que excluya la base local, las fotografías y las credenciales del respaldo del dispositivo. Si el sistema no aplica esa exclusión, puede quedar una copia que Pulse-On no controla.
 

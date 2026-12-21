@@ -1,6 +1,6 @@
 # Términos y condiciones de Pulse-On
 
-Versión candidata para aprobación. Idioma: español. La versión y la fecha de publicación se fijarán al publicar este texto.
+Versión 2026.12.21. Idioma: español.
 
 Este texto describe el primer lanzamiento en Chile. La aplicación es gratuita y sin publicidad. Gemini está disponible desde el primer día, solo con autorización individual. La sincronización de entrenamiento permanece desactivada.
 

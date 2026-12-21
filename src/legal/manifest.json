@@ -1,7 +1,7 @@
 {
-  "version": "candidato-lanzamiento",
+  "version": "2026.12.21",
   "idioma": "es",
-  "estado": "candidato",
-  "terminos": "71bbb897f9dabf7fd2e140c6c5383792ff4fd7c94e26f3c6633d4161e7a2f579",
-  "privacidad": "d381b0fb16a85a0f0ad5255b935ad63cad83d2f90cac3b6f516c64fdf250d4e6"
+  "estado": "aprobado",
+  "terminos": "f2b5a9b13b187bb46653707e4735e64498ef814b46cf054ffeb825ee737b9874",
+  "privacidad": "bc9be2aed449ce56913f488b2a26cf3c1222a3b6951dddb31437201f69c6fbaf"
 }
