@@ -1,6 +1,8 @@
 # Términos y condiciones de Pulse-On
 
-Versión 2026.12.18. Idioma: español.
+Versión candidata para aprobación. Idioma: español. La versión y la fecha de publicación se fijarán al publicar este texto.
+
+Este texto describe el primer lanzamiento en Chile. La aplicación es gratuita y sin publicidad. Gemini está disponible desde el primer día, solo con autorización individual. La sincronización de entrenamiento permanece desactivada.
 
 ## 1. Quién ofrece el servicio
 
@@ -10,9 +12,19 @@ El servicio se ofrece en Chile a personas de 18 años o más.
 
 ## 2. Qué es Pulse-On
 
-Pulse-On permite registrar entrenamientos, comidas y preferencias, consultar un catálogo y, si lo autorizas por separado, estimar nutrientes o proponer una orientación de actividad física mediante un modelo de inteligencia artificial.
+Pulse-On permite registrar entrenamientos, comidas y preferencias en el celular y consultar un catálogo.
 
-Pulse-On no es un dispositivo médico, no diagnostica, no trata enfermedades y no reemplaza la atención de un profesional de la salud.
+Desde el primer día, si lo autorizas por separado, puedes usar:
+
+- análisis nutricional mediante fotografía;
+- análisis nutricional mediante texto;
+- generación de planes de entrenamiento.
+
+Esas funciones usan un servicio propio de Pulse-On y, detrás, Google Gemini en modalidad de pago. Cada una nace desactivada y puede revocarse.
+
+En este lanzamiento, las preferencias, las rutinas, la agenda, el historial, la nutrición y las lecturas de salud se guardan en el celular. No se sincronizan con la cuenta. Reinstalar la aplicación o cambiar de celular no recupera esa información. Pulse-On no promete recuperar datos que solo existían en el dispositivo.
+
+Pulse-On no es un dispositivo médico, no diagnostica, no trata enfermedades y no reemplaza la atención de un profesional de la salud. Las cifras y las rutinas sugeridas son orientativas.
 
 ## 3. Cuenta y edad
 
@@ -23,15 +35,19 @@ Para crear una cuenta se piden nombre, correo y contraseña. También se exigen,
 3. la autorización del tratamiento de los datos esenciales de la cuenta;
 4. la declaración de tener 18 años o más.
 
-La contraseña se guarda con un hash. Pulse-On no pide la contraseña por correo ni que la compartas con terceros.
+La contraseña se transmite de forma segura y se guarda con un hash. Pulse-On no pide la contraseña por correo ni que la compartas con terceros.
 
-La declaración de mayoría de edad no sustituye una fecha de nacimiento. Si más adelante guardas una fecha que indica menos de 18 años, o una fecha que el sistema no puede aceptar, la cuenta no puede usar el servicio. En ese caso puedes cerrar sesión o solicitar la eliminación. Si no hay fecha de nacimiento, el sistema se apoya en la declaración y no verifica la edad por otro medio.
+Durante el onboarding se pide la fecha de nacimiento y un motivo de entrenamiento. Si la fecha indica menos de 18 años, o no puede aceptarse, la cuenta no puede usar el servicio. En ese caso puedes cerrar sesión o solicitar la eliminación.
+
+El onboarding no exige sexo, altura ni peso. Puedes usar el entrenamiento básico sin esos datos. Si los entregas, requieren la autorización opcional de datos de salud y se guardan en el celular. Autorizar salud no autoriza inteligencia artificial.
 
 ## 4. Funciones opcionales
 
-El análisis de fotografías, el análisis de texto y la generación de planes con inteligencia artificial están desactivados hasta que los autorices uno por uno. Puedes revocarlos en Privacidad y permisos.
+El análisis de fotografías, el análisis de texto y la generación de planes con inteligencia artificial están disponibles desde el lanzamiento, pero desactivados hasta que los autorices uno por uno. Puedes revocarlos en Privacidad y permisos. Si una función no está autorizada, o el servicio no puede atenderla, no entrega un resultado.
 
-Apple Health y Health Connect usan los permisos del sistema operativo. Esos permisos no equivalen a las autorizaciones registradas por Pulse-On.
+Apple Health y Health Connect usan los permisos del sistema operativo. Esos permisos son independientes de las autorizaciones registradas por Pulse-On. Conceder uno no concede el otro.
+
+Sexo, altura, peso y limitaciones no son necesarios para el entrenamiento básico. Puedes borrar sexo, altura e historial de peso del celular desde Salud y datos corporales. Esa acción no borra los datos originales de Apple Health o Health Connect, ni por sí sola valores históricos que una cuenta de desarrollo pueda conservar en el servidor.
 
 ## 5. Uso aceptable
 
@@ -43,13 +59,13 @@ Las cifras nutricionales y las rutinas generadas son estimaciones generales. Pue
 
 ## 7. Gratuidad, límites y cobros
 
-La versión actual se ofrece sin un precio de suscripción y sin publicidad dentro de la aplicación. El uso de las funciones de inteligencia artificial tiene límites según el plan vigente de la cuenta. Esos límites se muestran en la aplicación y pueden cambiar con el plan. Estos términos no fijan cifras de cupo.
+Este lanzamiento se ofrece sin precio de suscripción y sin publicidad dentro de la aplicación. No hay cobros automáticos. El uso de las funciones de inteligencia artificial tiene límites según el plan vigente de la cuenta. Esos límites se muestran en la aplicación. Estos términos no fijan cifras de cupo.
 
-Fracto podrá ofrecer funcionalidades de pago más adelante. Un cobro solo puede activarse si contratas esa funcionalidad de forma expresa. No se debitará ni se renovará un plan de pago por el solo uso de la versión actual. Un cambio de condiciones no se aplica de forma retroactiva a un periodo ya informado sin aviso y sin la contratación que corresponda.
+Fracto podrá ofrecer funcionalidades de pago más adelante. Un cobro solo puede activarse si contratas esa funcionalidad de forma expresa. No se debitará ni se renovará un plan de pago por el solo uso de este lanzamiento.
 
 ## 8. Disponibilidad
 
-El servicio puede interrumpirse por mantenimiento, fallas o límites de uso. No se promete disponibilidad ininterrumpida.
+El servicio puede interrumpirse por mantenimiento, fallas o límites de uso. No se promete disponibilidad ininterrumpida. Las funciones de inteligencia artificial pueden no entregar un resultado si el proveedor no responde o si se alcanza el cupo. Tampoco se promete sincronización ni recuperación de datos que este lanzamiento guarda solo en el celular.
 
 ## 9. Propiedad intelectual y contenido de la persona
 
@@ -61,7 +77,7 @@ El contenido que cargas —fotografías, textos, registros y preferencias— sig
 
 Puedes eliminar tu cuenta desde la aplicación, en Perfil y luego Ajustes generales, o desde https://pulseon.cl/eliminar-cuenta. Debes confirmar tu contraseña y la frase indicada en pantalla. La eliminación no exige tener aceptada la última versión legal.
 
-La eliminación es permanente. Estos términos no prometen un plazo para recuperar la cuenta. El efecto técnico, incluidos los datos que pueden permanecer en respaldos, en el dispositivo o en proveedores, está descrito en la política de privacidad. Borrar la cuenta no es lo mismo que revocar una autorización, borrar datos solo del celular o quitar un permiso del sistema operativo.
+La eliminación es permanente. Estos términos no prometen un plazo para recuperar la cuenta. El efecto técnico, incluidos los residuos que pueden permanecer, está descrito en la política de privacidad. Borrar la cuenta no es lo mismo que revocar una autorización, borrar datos solo del celular, borrar datos originales de Salud o quitar un permiso del sistema operativo.
 
 ## 11. Responsabilidad
 
@@ -75,4 +91,4 @@ Estos términos se interpretan conforme a la ley chilena. Los tribunales compete
 
 Un cambio material de estos términos se publicará como una versión nueva. El uso posterior no renueva por sí solo una autorización específica de inteligencia artificial o de datos de salud.
 
-Al aceptar, la cuenta queda asociada a la versión y al hash del texto mostrado. Cada versión publicada se conserva sin reescribirse. La aplicación y el sitio muestran ese texto antes de la aceptación. La aplicación no entrega un archivo descargable ni un correo con la copia exacta aceptada. Puedes pedirla a contacto@fracto.cl.
+Al aceptar, la cuenta queda asociada a la versión y al identificador técnico del texto mostrado. Cada versión publicada se conserva sin reescribirse. La aplicación y el sitio muestran ese texto antes de la aceptación. La aplicación no entrega un archivo descargable ni un correo con la copia exacta aceptada. Puedes pedirla a contacto@fracto.cl.
