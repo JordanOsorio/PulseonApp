@@ -50,10 +50,11 @@ export default function LegalLayout({ tituloPagina, children }: Props) {
       </header>
       <main className="legal-main">{children}</main>
       <footer className="legal-footer">
-        <nav aria-label="Documentos legales">
+        <nav aria-label="Documentos y ayuda">
           <Link to="/terminos">Términos y condiciones</Link>
           <Link to="/privacidad">Política de privacidad</Link>
           <Link to="/eliminar-cuenta">Eliminar cuenta</Link>
+          <Link to="/soporte">Soporte</Link>
         </nav>
         <p>
           Fracto SpA · <a href="mailto:contacto@fracto.cl">contacto@fracto.cl</a>

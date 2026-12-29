@@ -14,6 +14,7 @@ import Privacidad from "./pages/Privacidad";
 import Programas from "./pages/Programas";
 import Recetas from "./pages/Recetas";
 import ResetPassword from "./pages/ResetPassword";
+import Soporte from "./pages/Soporte";
 import Terminos from "./pages/Terminos";
 
 function AdminRoute({ children }: { children: ReactNode }) {
@@ -37,6 +38,7 @@ function AppRoutes() {
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/eliminar-cuenta" element={<EliminarCuenta />} />
       <Route path="/privacidad" element={<Privacidad />} />
+      <Route path="/soporte" element={<Soporte />} />
       <Route path="/terminos" element={<Terminos />} />
       <Route
         path="/mi-cuenta"

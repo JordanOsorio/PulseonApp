@@ -345,6 +345,10 @@ export default function Login() {
             <Link to="/terminos" className="link-accent">
               Términos
             </Link>
+            {" · "}
+            <Link to="/soporte" className="link-accent">
+              Soporte
+            </Link>
           </p>
         </div>
     </AuthShell>
